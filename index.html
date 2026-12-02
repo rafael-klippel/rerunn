@@ -45,17 +45,10 @@
     <p class="hero-note">The <em>n</em> in Rerunn is for the nth life. Most of our robots are on their second. Some are on their third.</p>
   </div>
 
-  <div class="hero-stage" aria-label="Animation: a retired robot is reactivated for its second run">
-    <svg class="hero-robot" viewBox="-160 -250 320 290" role="img" aria-labelledby="hero-robot-title">
-      <title id="hero-robot-title">Humanoid robot RX-7741 switching on for its second run</title>
-      <ellipse class="floor-shadow" cx="0" cy="2" rx="90" ry="10"/>
-      <g class="sack" transform="translate(70 -24)">
-        <path d="M-26 0 Q-30 -40 -18 -46 L18 -46 Q30 -40 26 0 Z"/>
-        <path class="sack-tie" d="M-12 -46 L0 -54 L12 -46"/>
-        <text x="0" y="-18" text-anchor="middle">60 kg</text>
-      </g>
-      <g id="hero-bot"></g>
-    </svg>
+  <div class="hero-stage" aria-label="A retired robot is reactivated for its second run">
+    <figure class="photo hero-photo" data-name="hero">
+      <img src="images/hero.webp" alt="Refurbished humanoid robot RX-7741 holding a 60 kg coffee sack in a warehouse in the mountains of Espírito Santo" width="800" height="1200">
+    </figure>
 
     <div class="plate" aria-live="polite">
       <div class="plate-head">
@@ -105,6 +98,7 @@
         <p>Fleets in the US, Europe and Asia replace their humanoids every three to four years. We sign buy-back contracts so their retired robots come to us instead of a scrapyard.</p>
       </div>
       <div class="step-panel">
+        <figure class="photo" data-name="step-buyback"><img src="images/step-buyback.webp" alt="Retired humanoid robots tagged for pickup in a fulfillment center in Ohio" width="1200" height="800" loading="lazy"></figure>
         <div class="mini-plate">
           <p class="mp-title">RX-7741</p>
           <p>18,240 hours, Ohio</p>
@@ -119,6 +113,7 @@
         <p>In our hub in Vitória, each robot gets new hands and batteries, a sealed warehouse kit, and the latest robot brain. Our software reads its whole working history to price it and predict what will fail next.</p>
       </div>
       <div class="step-panel">
+        <figure class="photo" data-name="step-rebuild"><img src="images/step-rebuild.webp" alt="A technician fits a new hand on a robot in the Rerunn workshop in Vitória" width="1200" height="800" loading="lazy"></figure>
         <div class="mini-plate">
           <p class="mp-title">RX-7741</p>
           <p class="done">New hands fitted</p>
@@ -134,6 +129,7 @@
         <p>Customers rent by the harvest or by the hour. When a season ends, the robot moves to the next one. After four years with us it is sold for a third run, and in the end its copper and magnets go back into the supply chain.</p>
       </div>
       <div class="step-panel">
+        <figure class="photo" data-name="step-redeploy"><img src="images/step-redeploy.webp" alt="A rebuilt robot arrives by truck at a cooperative for the harvest" width="1200" height="800" loading="lazy"></figure>
         <div class="mini-plate">
           <p class="mp-title">RX-7741</p>
           <p>Coffee warehouse, Espírito Santo</p>
@@ -158,7 +154,7 @@
       <button role="tab" id="tab-unload" aria-controls="panel-task" aria-selected="false" tabindex="-1" data-task="unload">Truck unloading</button>
     </div>
     <div class="task-panel" id="panel-task" role="tabpanel" aria-labelledby="tab-silo">
-      <div class="task-scene is-on"><svg id="task-svg" viewBox="0 0 520 320" role="img" aria-labelledby="task-svg-title"><title id="task-svg-title">Robot leveling grain inside a silo</title></svg></div>
+      <figure class="photo task-scene" data-name="task-silo"><img id="task-img" src="images/task-silo.webp" alt="" width="1200" height="800"></figure>
       <div class="task-info">
         <h3 id="task-name">Silo leveling</h3>
         <p id="task-desc"></p>
@@ -199,6 +195,7 @@
 <!-- SAFETY BAND -->
 <section class="safety" aria-labelledby="safety-title">
   <div class="safety-inner">
+    <div class="safety-text">
     <h2 id="safety-title">No one walks on grain anymore.</h2>
     <p>In 2026, accidents in grain silos killed more than six workers a month in Brazil, more than half of them buried in grain or falling. That is the first job we took.</p>
     <ul class="safety-list">
@@ -206,6 +203,8 @@
       <li><strong>A human supervisor for every 20 robots,</strong> watching from outside the silo.</li>
       <li><strong>If a robot gets buried, we lose a machine.</strong> Nobody loses a life.</li>
     </ul>
+    </div>
+    <figure class="photo safety-photo" data-name="safety"><img src="images/safety.webp" alt="A supervisor outside a silo watches a robot working on the grain inside" width="1200" height="800" loading="lazy"></figure>
   </div>
 </section>
 
