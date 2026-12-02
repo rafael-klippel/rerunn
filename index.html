@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rerunn — every robot deserves an nth run</title>
+<meta name="description" content="Rerunn buys humanoid robots that rich-world fleets retire, rebuilds them, and puts them back to work in Brazil. A 2035 company concept.">
+<link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="notice">
+  <p>Fleet update, July 2035: 2,900 robots at work across 13 Brazilian states, most of them on the coffee and second-crop corn harvests. <a href="#fleet">See where they are</a></p>
+</div>
+
+<header class="nav">
+  <a class="wordmark" href="#top" aria-label="Rerunn home">Rerun<sup>n</sup></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#tasks">Tasks</a></li>
+      <li><a href="#fleet">Fleet map</a></li>
+      <li><a href="#numbers">Numbers</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-small" href="#start">Rent a robot</a>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>Robots don’t retire. They rerun.</h1>
+    <p class="lede">Rerunn buys the humanoid robots that fleets in rich countries replace, rebuilds them in Brazil, and puts them back to work — starting with the warehouse jobs nobody should have to do.</p>
+    <div class="actions">
+      <a class="btn" href="#start">Rent a robot</a>
+      <a class="btn btn-ghost" href="#start">Retire your fleet with us</a>
+    </div>
+    <p class="hero-note">The <em>n</em> in Rerunn is for the nth life. Most of our robots are on their second. Some are on their third.</p>
+  </div>
+
+  <div class="hero-stage" aria-label="Animation: a retired robot is reactivated for its second run">
+    <svg class="hero-robot" viewBox="-160 -250 320 290" role="img" aria-labelledby="hero-robot-title">
+      <title id="hero-robot-title">Humanoid robot RX-7741 switching on for its second run</title>
+      <ellipse class="floor-shadow" cx="0" cy="2" rx="90" ry="10"/>
+      <g class="sack" transform="translate(70 -24)">
+        <path d="M-26 0 Q-30 -40 -18 -46 L18 -46 Q30 -40 26 0 Z"/>
+        <path class="sack-tie" d="M-12 -46 L0 -54 L12 -46"/>
+        <text x="0" y="-18" text-anchor="middle">60 kg</text>
+      </g>
+      <g id="hero-bot"></g>
+    </svg>
+
+    <div class="plate" aria-live="polite">
+      <div class="plate-head">
+        <span class="plate-unit">Unit RX-7741</span>
+        <span class="plate-run"><span class="run-1">Run 1</span><span class="run-2">Run 2</span> of <em>n</em></span>
+      </div>
+      <dl>
+        <div><dt>Where</dt><dd><span class="run-1">Fulfillment center, Ohio</span><span class="run-2">Coffee warehouse, Espírito Santo</span></dd></div>
+        <div><dt>Since</dt><dd><span class="run-1">2031–2034</span><span class="run-2">March 2035</span></dd></div>
+        <div><dt>Hours</dt><dd>18,240</dd></div>
+        <div><dt>Status</dt><dd><span class="run-1 status-off">Retired</span><span class="run-2 status-on">Working</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="compare" aria-labelledby="compare-title">
+  <h2 id="compare-title">Two shifts a day for less than one.</h2>
+  <p class="section-lede">A rebuilt humanoid is slower than a person, so we count it honestly: one robot working 16 hours does the work of about 1.6 warehouse shifts.</p>
+  <div class="compare-grid">
+    <div class="compare-col">
+      <h3>One warehouse shift</h3>
+      <p class="big">R$ 3,505<span>/month</span></p>
+      <div class="bar"><span style="--w:50%"></span></div>
+      <p class="bar-caption">8 hours a day</p>
+      <p class="fine">Average storage assistant salary plus payroll costs.</p>
+    </div>
+    <div class="compare-col is-robot">
+      <h3>One Rerunn robot</h3>
+      <p class="big">R$ 2,800<span>/month</span></p>
+      <div class="bar"><span style="--w:100%"></span></div>
+      <p class="bar-caption">16 hours a day, about 1.6 shifts of work</p>
+      <p class="fine">Includes the robot, its brain subscription, maintenance and insurance.</p>
+    </div>
+  </div>
+  <p class="units-note">All prices in 2026 reais, so you can compare them with today.</p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How a robot gets its second run</h2>
+  <ol class="steps">
+    <li class="step">
+      <div class="step-text">
+        <h3>We buy it back</h3>
+        <p>Fleets in the US, Europe and Asia replace their humanoids every three to four years. We sign buy-back contracts so their retired robots come to us instead of a scrapyard.</p>
+      </div>
+      <div class="step-panel">
+        <div class="mini-plate">
+          <p class="mp-title">RX-7741</p>
+          <p>18,240 hours, Ohio</p>
+          <p>Right hand worn, battery at 71%</p>
+          <p class="mp-tag tag-warn">Retired by fleet owner</p>
+        </div>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-text">
+        <h3>We rebuild it</h3>
+        <p>In our hub in Vitória, each robot gets new hands and batteries, a sealed warehouse kit, and the latest robot brain. Our software reads its whole working history to price it and predict what will fail next.</p>
+      </div>
+      <div class="step-panel">
+        <div class="mini-plate">
+          <p class="mp-title">RX-7741</p>
+          <p class="done">New hands fitted</p>
+          <p class="done">Battery replaced</p>
+          <p class="done">Warehouse kit sealed</p>
+          <p class="mp-tag tag-progress">Updating brain</p>
+        </div>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-text">
+        <h3>We put it back to work</h3>
+        <p>Customers rent by the harvest or by the hour. When a season ends, the robot moves to the next one. After four years with us it is sold for a third run, and in the end its copper and magnets go back into the supply chain.</p>
+      </div>
+      <div class="step-panel">
+        <div class="mini-plate">
+          <p class="mp-title">RX-7741</p>
+          <p>Coffee warehouse, Espírito Santo</p>
+          <p>Next: Bahia soy, March</p>
+          <p class="mp-tag tag-ok">Run 2, working</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- TASKS -->
+<section class="tasks" id="tasks" aria-labelledby="tasks-title">
+  <h2 id="tasks-title">Pick a job. Watch it get done.</h2>
+  <p class="section-lede">Our robots start where the work is heaviest or most dangerous, then follow demand across the year.</p>
+  <div class="task-ui">
+    <div class="task-tabs" role="tablist" aria-label="Tasks">
+      <button role="tab" id="tab-silo" aria-controls="panel-task" aria-selected="true" data-task="silo">Silo leveling</button>
+      <button role="tab" id="tab-sacks" aria-controls="panel-task" aria-selected="false" tabindex="-1" data-task="sacks">Coffee sacks</button>
+      <button role="tab" id="tab-picking" aria-controls="panel-task" aria-selected="false" tabindex="-1" data-task="picking">Order picking</button>
+      <button role="tab" id="tab-night" aria-controls="panel-task" aria-selected="false" tabindex="-1" data-task="night">Night inventory</button>
+      <button role="tab" id="tab-unload" aria-controls="panel-task" aria-selected="false" tabindex="-1" data-task="unload">Truck unloading</button>
+    </div>
+    <div class="task-panel" id="panel-task" role="tabpanel" aria-labelledby="tab-silo">
+      <div class="task-scene is-on"><svg id="task-svg" viewBox="0 0 520 320" role="img" aria-labelledby="task-svg-title"><title id="task-svg-title">Robot leveling grain inside a silo</title></svg></div>
+      <div class="task-info">
+        <h3 id="task-name">Silo leveling</h3>
+        <p id="task-desc"></p>
+        <dl class="task-facts" id="task-facts"></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY 2035 -->
+<section class="why" aria-labelledby="why-title">
+  <h2 id="why-title">Why this company could only start now</h2>
+  <p class="section-lede">Four things had to be true at the same time. The first signs were already visible in 2026.</p>
+  <div class="why-grid">
+    <article>
+      <h3>Robot brains became software</h3>
+      <p>In 2026 a single AI model was already controlling robots from different manufacturers. By 2029 robot brains were sold as subscriptions, so a four-year-old body could run this year’s intelligence.</p>
+      <p class="signal">2026 signal: Google DeepMind’s Gemini Robotics 2 ran three different robot bodies on one model.</p>
+    </article>
+    <article>
+      <h3>New robots got cheap, so old ones got replaced</h3>
+      <p>Humanoid parts were projected to cost US$13–17 thousand by the early 2030s, and shipments to pass 700,000 a year by 2035. Cheap new models mean fast upgrade cycles, and a wave of retired robots that still work.</p>
+      <p class="signal">2026 signal: Bank of America and Interact Analysis projections.</p>
+    </article>
+    <article>
+      <h3>Brazil ran out of hands</h3>
+      <p>The interior is aging and young people leave. Farmers named the lack of workers as their main operational problem, while the country kept harvesting far more grain than it could store.</p>
+      <p class="signal">2026 signal: a storage gap of 131.6 million tonnes, and labor shortage ranked first by producers (CNA/Cepea).</p>
+    </article>
+    <article>
+      <h3>The rule changed</h3>
+      <p>Brazil treated remanufactured equipment as used goods and restricted its import. In 2033 a new rule created a path for certified remanufactured robots. Rerunn was the first company certified under it.</p>
+      <p class="signal">2026 signal: Brazil’s trade secretariat had already opened a public consultation on remanufactured goods.</p>
+    </article>
+  </div>
+</section>
+
+<!-- SAFETY BAND -->
+<section class="safety" aria-labelledby="safety-title">
+  <div class="safety-inner">
+    <h2 id="safety-title">No one walks on grain anymore.</h2>
+    <p>In 2026, accidents in grain silos killed more than six workers a month in Brazil, more than half of them buried in grain or falling. That is the first job we took.</p>
+    <ul class="safety-list">
+      <li><strong>Warehouse kit.</strong> Sealed joints and spark-safe tools, because grain dust can explode.</li>
+      <li><strong>A human supervisor for every 20 robots,</strong> watching from outside the silo.</li>
+      <li><strong>If a robot gets buried, we lose a machine.</strong> Nobody loses a life.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FLEET MAP -->
+<section class="fleet" id="fleet" aria-labelledby="fleet-title">
+  <h2 id="fleet-title">Our robots follow the harvest</h2>
+  <p class="section-lede">A warehouse needs many hands for a few months. So nobody buys a robot: they rent one for the season, and when the season ends, it moves on. Drag through 2035 to see where the fleet works.</p>
+  <div class="fleet-ui">
+    <div class="map-wrap">
+      <svg id="tile-map" viewBox="0 0 372 498" role="img" aria-labelledby="map-title map-desc">
+        <title id="map-title">Tile map of Brazilian states</title>
+        <desc id="map-desc">Each square is a state. Darker squares have more Rerunn robots working in the selected month.</desc>
+      </svg>
+    </div>
+    <div class="fleet-info">
+      <label for="month" class="month-label">Month</label>
+      <input type="range" id="month" min="0" max="11" step="1" value="6" aria-valuetext="July 2035">
+      <div class="month-ticks" aria-hidden="true"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div>
+      <p class="fleet-month" id="fleet-month">July 2035</p>
+      <p class="fleet-total"><span id="fleet-working">2,900</span> robots working</p>
+      <p class="fleet-what" id="fleet-what"></p>
+      <p class="fleet-hub"><span id="fleet-hub">100</span> in the rebuild hub in Vitória</p>
+      <ul class="fleet-list" id="fleet-list"></ul>
+      <p class="fine">Fleet of 3,000 robots. Average utilization across 2035: 80%.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILES -->
+<section class="profiles" aria-labelledby="profiles-title">
+  <h2 id="profiles-title">Meet the fleet</h2>
+  <p class="section-lede">Every robot keeps its record from one run to the next. Customers can read it before they rent.</p>
+  <div class="profile-grid" id="profile-grid"></div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers" id="numbers" aria-labelledby="numbers-title">
+  <h2 id="numbers-title">The numbers, including the bad ones</h2>
+  <p class="section-lede">Owning robots works only if they are cheap to bring back and stay busy. Here is the model under four different worlds.</p>
+
+  <div class="scenario-ui">
+    <div class="scenario-tabs" role="tablist" aria-label="Scenarios">
+      <button role="tab" id="sc-optimistic" aria-selected="false" tabindex="-1" aria-controls="sc-panel" data-sc="optimistic">Optimistic</button>
+      <button role="tab" id="sc-base" aria-selected="true" aria-controls="sc-panel" data-sc="base">Base</button>
+      <button role="tab" id="sc-pessimistic" aria-selected="false" tabindex="-1" aria-controls="sc-panel" data-sc="pessimistic">Pessimistic</button>
+      <button role="tab" id="sc-doom" aria-selected="false" tabindex="-1" aria-controls="sc-panel" data-sc="doom">End of the world</button>
+    </div>
+    <div class="scenario-panel" id="sc-panel" role="tabpanel" aria-labelledby="sc-base">
+      <p class="sc-world" id="sc-world"></p>
+      <dl class="sc-metrics" id="sc-metrics"></dl>
+      <p class="sc-take" id="sc-take"></p>
+    </div>
+  </div>
+
+  <div class="market">
+    <div class="market-text">
+      <h3>How big this gets</h3>
+      <dl class="market-list">
+        <div><dt>All operational logistics jobs in Brazil</dt><dd>R$ 30 bn a year</dd><p>About 1.4 million positions. If robots did all of it at half the cost of a shift.</p></div>
+        <div><dt>Agricultural warehouses</dt><dd>R$ 1.2 bn a year</dd><p>12,116 storage units, six robots each for six peak months.</p></div>
+        <div><dt>Rerunn in 2035</dt><dd>R$ 81 m a year</dd><p>3,000 robots at 80% utilization, base case.</p></div>
+      </dl>
+      <h3>How we make money</h3>
+      <ul class="money-list">
+        <li><strong>Rent</strong> by the harvest or by the hour. Most of our revenue.</li>
+        <li><strong>Resale</strong> for a third run, to small businesses and households.</li>
+        <li><strong>Parts and materials</strong> at the end: copper, magnets, batteries.</li>
+        <li><strong>Certification and the warehouse kit</strong> for other fleets. This is also our plan B.</li>
+      </ul>
+    </div>
+    <figure class="market-fig">
+      <svg viewBox="0 0 300 300" role="img" aria-labelledby="mk-title">
+        <title id="mk-title">Nested squares sized by market: all logistics jobs, agricultural warehouses, Rerunn in 2035</title>
+        <rect class="mk-tam" x="0" y="0" width="300" height="300"/>
+        <rect class="mk-sam" x="0" y="240" width="60" height="60"/>
+        <rect class="mk-som" x="0" y="284.4" width="15.6" height="15.6"/>
+        <text x="14" y="28">All logistics jobs</text>
+        <text x="70" y="250">Ag warehouses</text>
+        <line class="mk-lead" x1="16" y1="292" x2="68" y2="292"/>
+        <text x="72" y="296">Rerunn, 2035</text>
+      </svg>
+      <figcaption>Areas drawn to scale.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story" aria-labelledby="story-title">
+  <h2 id="story-title">Why I started Rerunn</h2>
+  <blockquote class="quote">
+    <p>“…their next big market after they’ve solved codegen is going to be robotics.”</p>
+    <footer>Alex Wissner-Gross, on frontier AI labs, Moonshots podcast with Peter H. Diamandis, episode 318, 2026</footer>
+  </blockquote>
+  <div class="letter">
+    <p>I grew up in Marechal Floriano, in the mountains of Espírito Santo, watching people close to my family work through the coffee harvest and in the warehouses that hold it. The work was heavy, the season was short, and every year it was harder to find hands.</p>
+    <p>In 2029, as I finished college, I started small: refurbishing used robot arms and carts for warehouses in Espírito Santo. Then I went abroad to run robot fleet operations at a large logistics company, while my co-founder kept our operation running back home.</p>
+    <p>That is where I saw it. Each time a new model shipped, hundreds of humanoids that still worked were pulled off the floor. They no longer paid off against a US wage. They would pay off in Brazil.</p>
+    <p>In 2033 we changed course. We started buying those robots, rebuilding them, and putting them back to work, first in a coffee cooperative in Espírito Santo, then wherever the harvest goes.</p>
+    <p class="letter-punch">A robot that no longer pays off in Ohio still pays off in Marechal Floriano.</p>
+    <p class="sign">Rafael Klippel, founder and CEO</p>
+  </div>
+
+  <ol class="timeline">
+    <li><span class="year">2026</span><p>Humanoids start working in car plants and warehouses. One AI model already runs several robot bodies. I am 19, studying computer engineering at Inteli.</p></li>
+    <li><span class="year">2029</span><p>Rerunn starts small, refurbishing robot arms and carts for warehouses in Espírito Santo.</p></li>
+    <li><span class="year">2030–32</span><p>I work abroad in robot fleet operations. My co-founder runs the company at home.</p></li>
+    <li><span class="year">2032</span><p>Humanoid shipments reach commercial scale. Fleets begin to plan their first replacements.</p></li>
+    <li><span class="year">2033</span><p>Brazil creates a path for certified remanufactured robots. We pivot: 20 humanoids in a coffee cooperative.</p></li>
+    <li><span class="year">2034</span><p>The fleet starts following the harvest. The first robots are sold for a third run.</p></li>
+    <li><span class="year">2035</span><p>3,000 robots across 13 states.</p></li>
+  </ol>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions we get</h2>
+  <details>
+    <summary>Why don’t the manufacturers do this themselves?</summary>
+    <p>They sell new robots in rich markets, and that is where their attention goes. Running a fleet across Brazil’s interior, moving it between harvests and fixing it in the field is a different business. Several manufacturers now send their retired units to us.</p>
+  </details>
+  <details>
+    <summary>What if new robot brains stop running on old bodies?</summary>
+    <p>It is our biggest risk. Today most robot brains are built to run on many bodies, because the AI labs earn more when they run on more robots. Every robot we bring back is a new paying seat for a lab. If one lab locks its brain to new hardware, we work with the others.</p>
+  </details>
+  <details>
+    <summary>Isn’t it hard to import used equipment into Brazil?</summary>
+    <p>It was. Brazil allowed used machines only when no similar product was made in the country, and treated remanufactured goods as used. Humanoids are not made here, and since 2033 certified remanufactured robots have their own path.</p>
+  </details>
+  <details>
+    <summary>Aren’t you taking people’s jobs?</summary>
+    <p>We start with jobs that kill people and with seasons when there are not enough workers to hire. Most of our customers rent robots for work they could not fill.</p>
+  </details>
+  <details>
+    <summary>What happens in the worst case?</summary>
+    <p>If owning robots stops paying off, we stop owning them. We keep what is hard to copy: the certification, the warehouse kit, field maintenance, and the software that moves fleets with the harvest, and sell that to other fleets.</p>
+  </details>
+  <details>
+    <summary>Who owns the robots?</summary>
+    <p>We do, like a car rental company owns its cars. Venture money pays for the software and the team. The robots themselves are financed with debt backed by the robots.</p>
+  </details>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="start" aria-labelledby="cta-title">
+  <h2 id="cta-title">Need hands for the next harvest?</h2>
+  <div class="actions">
+    <button class="btn" type="button" data-cta="rent">Rent a robot</button>
+    <button class="btn btn-ghost" type="button" data-cta="retire">Retire your fleet with us</button>
+  </div>
+  <p class="cta-reply" id="cta-reply" role="status"></p>
+</section>
+
+<!-- SOURCES -->
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">2026 facts behind this page</h2>
+  <ul>
+    <li><a href="https://www.robotics247.com/article/report-humanoid-robot-revenue-to-reach-15-billion-by-2035">Interact Analysis: humanoid inflection in 2032, over 700,000 units shipped in 2035</a></li>
+    <li><a href="https://www.outlookbusiness.com/deeptech/humanoid-robots-could-cost-just-13000-by-2035-heres-what-that-means-for-global-ai-race">Bank of America: humanoid parts cost of US$13–17 thousand by 2030–2035</a></li>
+    <li><a href="https://www.deeplearning.ai/the-batch/googles-robotics-model-has-legs">Gemini Robotics 2 runs several robot bodies on one model</a></li>
+    <li><a href="https://www.canalrural.com.br/agricultura/agronegocio/deficit-de-armazenagem-de-graos-supera-130-milhoes-de-toneladas-no-brasil/">Grain storage gap of 131.6 million tonnes (HN Agro, Conab data)</a></li>
+    <li><a href="https://www.itatiaia.com.br/economia/negocios/eloos/saiba-mais-sobre-a-capacidade-de-armazenagem-de-graos-no-brasil/">12,116 storage units in Brazil (Conab panel)</a></li>
+    <li><a href="https://www.brasildefato.com.br/2026/03/17/acidentes-em-silos-de-armazenagem-matam-mais-de-seis-trabalhadores-por-mes-no-brasil/">Silo accidents kill more than six workers a month in Brazil</a></li>
+    <li><a href="https://ohoje.com/2026/08/27/agro-enfrenta-falta-de-trabalhadores-e-antecipa-mecanizacao-para-manter-operacoes/">CNA and Cepea: labor shortage is the main operational challenge in agribusiness</a></li>
+    <li><a href="https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/consultas-publicas-da-secex/consultas-publicas-abertas/Documento4.docx">Secex public consultation on remanufactured goods</a></li>
+    <li><a href="https://www.salario.com.br/profissao/auxiliar-de-armazenamento-cbo-414110/">Storage assistant salary in Brazil, 2026</a></li>
+    <li><a href="https://mundologistica.com.br/noticias/profissionais-logistica-crescem-brasil">2.86 million logistics professionals in Brazil</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="wordmark wordmark-foot">Rerun<sup>n</sup></p>
+  <p>Rerunn is a fictional company set in 2035, created by Rafael Klippel for the Norte Compass case in December 2026. Facts marked as 2026 are real and sourced above. Everything after 2026, including customers, fleet numbers and regulation, is a projection.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
