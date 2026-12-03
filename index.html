@@ -123,54 +123,49 @@
 <!-- HOW IT WORKS -->
 <section class="how" id="how" aria-labelledby="how-title">
   <h2 id="how-title">How a robot gets its second run</h2>
-  <ol class="steps">
-    <li class="step">
-      <div class="step-text">
-        <h3>We buy it back</h3>
-        <p>Fleets in the US, Europe and Asia replace their humanoids every three to four years. We sign buy-back contracts so their retired robots come to us instead of a scrapyard.</p>
+  <div class="how-scroll">
+    <div class="how-stage">
+      <div class="hs-media">
+        <figure class="photo hs-shot is-active" data-step="0" data-name="step-buyback"><img src="images/step-buyback.webp" alt="Retired humanoid robots tagged for pickup in a fulfillment center in Ohio" width="1200" height="800" loading="lazy"></figure>
+        <figure class="photo hs-shot" data-step="1" data-name="step-rebuild"><img src="images/step-rebuild.webp" alt="A technician fits a new hand on a robot in the Rerunn workshop in Vitória" width="1200" height="800" loading="lazy"></figure>
+        <figure class="photo hs-shot" data-step="2" data-name="step-redeploy"><img src="images/step-redeploy.webp" alt="A rebuilt robot arrives by truck at a cooperative for the harvest" width="1200" height="800" loading="lazy"></figure>
       </div>
-      <div class="step-panel">
-        <figure class="photo" data-name="step-buyback"><img src="images/step-buyback.webp" alt="Retired humanoid robots tagged for pickup in a fulfillment center in Ohio" width="1200" height="800" loading="lazy"></figure>
-        <div class="mini-plate">
-          <p class="mp-title">RX-7741</p>
-          <p>18,240 hours, Ohio</p>
+      <div class="mini-plate hs-plate" aria-live="polite">
+        <p class="mp-title">RX-7741 <span class="hs-run">Run 1</span></p>
+        <div class="hs-card is-active" data-step="0">
+          <p>18,240 hours in Ohio</p>
           <p>Right hand worn, battery at 71%</p>
           <p class="mp-tag tag-warn">Retired by fleet owner</p>
         </div>
-      </div>
-    </li>
-    <li class="step">
-      <div class="step-text">
-        <h3>We rebuild it</h3>
-        <p>In our hub in Vitória, each robot gets new hands and batteries, a sealed warehouse kit, and the latest robot brain. Our software reads its whole working history to price it and predict what will fail next.</p>
-      </div>
-      <div class="step-panel">
-        <figure class="photo" data-name="step-rebuild"><img src="images/step-rebuild.webp" alt="A technician fits a new hand on a robot in the Rerunn workshop in Vitória" width="1200" height="800" loading="lazy"></figure>
-        <div class="mini-plate">
-          <p class="mp-title">RX-7741</p>
+        <div class="hs-card" data-step="1">
           <p class="check">New hands fitted</p>
           <p class="check">Battery replaced</p>
           <p class="check">Warehouse kit sealed</p>
           <p class="mp-tag tag-progress"><span class="brain-text">Updating brain</span><span class="brain-bar" aria-hidden="true"><span></span></span></p>
         </div>
-      </div>
-    </li>
-    <li class="step">
-      <div class="step-text">
-        <h3>We put it back to work</h3>
-        <p>Customers rent by the harvest or by the hour. When a season ends, the robot moves to the next one. After four years with us it is sold for a third run, and in the end its copper and magnets go back into the supply chain.</p>
-      </div>
-      <div class="step-panel">
-        <figure class="photo" data-name="step-redeploy"><img src="images/step-redeploy.webp" alt="A rebuilt robot arrives by truck at a cooperative for the harvest" width="1200" height="800" loading="lazy"></figure>
-        <div class="mini-plate">
-          <p class="mp-title">RX-7741</p>
+        <div class="hs-card" data-step="2">
           <p>Coffee warehouse, Espírito Santo</p>
           <p>Next: Bahia soy, March</p>
           <p class="mp-tag tag-ok"><span class="live-dot" aria-hidden="true"></span>Run 2, working</p>
         </div>
       </div>
-    </li>
-  </ol>
+      <ol class="hs-progress" aria-hidden="true"><li class="is-active">Retired</li><li>Rebuilt</li><li>Working</li></ol>
+    </div>
+    <ol class="hs-steps">
+      <li class="hs-step is-active" data-step="0">
+        <h3>We buy it back</h3>
+        <p>Fleets in the US, Europe and Asia replace their humanoids every three to four years. We sign buy-back contracts so their retired robots come to us instead of a scrapyard.</p>
+      </li>
+      <li class="hs-step" data-step="1">
+        <h3>We rebuild it</h3>
+        <p>In our hub in Vitória, each robot gets new hands and batteries, a sealed warehouse kit, and the latest robot brain. Our software reads its whole working history to price it and predict what will fail next.</p>
+      </li>
+      <li class="hs-step" data-step="2">
+        <h3>We put it back to work</h3>
+        <p>Customers rent by the harvest or by the hour. When a season ends, the robot moves to the next one. After four years with us it is sold for a third run, and in the end its copper and magnets go back into the supply chain.</p>
+      </li>
+    </ol>
+  </div>
 </section>
 
 <!-- TASKS -->
@@ -199,7 +194,7 @@
 <!-- FLEET MAP -->
 <section class="fleet" id="fleet" aria-labelledby="fleet-title">
   <h2 id="fleet-title">Our robots follow the harvest</h2>
-  <p class="section-lede">A warehouse needs many hands for a few months. So nobody buys a robot: they rent one for the season, and when the season ends, it moves on. Drag through 2035 to see where the fleet works.</p>
+  <p class="section-lede">A warehouse needs many hands for a few months. So nobody buys a robot: they rent one for the season, and when the season ends, it moves on. Watch a year of 2035 play out, or drag to any month.</p>
   <div class="fleet-ui">
     <div class="map-wrap">
       <svg id="tile-map" viewBox="0 0 372 498" role="img" aria-labelledby="map-title map-desc">
@@ -208,7 +203,7 @@
       </svg>
     </div>
     <div class="fleet-info">
-      <label for="month" class="month-label">Month</label>
+      <div class="month-head"><label for="month" class="month-label">Month</label><button type="button" class="play-btn" id="fleet-play" aria-pressed="false">Play the year</button></div>
       <input type="range" id="month" min="0" max="11" step="1" value="6" aria-valuetext="July 2035">
       <div class="month-ticks" aria-hidden="true"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div>
       <p class="fleet-month" id="fleet-month">July 2035</p>
@@ -328,9 +323,7 @@
   <div class="story-grid">
   <div class="letter">
     <p>I grew up in Marechal Floriano, in the mountains of Espírito Santo, watching people close to my family work through the coffee harvest and in the warehouses that hold it. The work was heavy, the season was short, and every year it was harder to find hands.</p>
-    <p>In 2029, as I finished college, I started small: refurbishing used robot arms and carts for warehouses in Espírito Santo. Then I went abroad to run robot fleet operations at a large logistics company, while my co-founder kept our operation running back home.</p>
-    <p>That is where I saw it. Each time a new model shipped, hundreds of humanoids that still worked were pulled off the floor. They no longer paid off against a US wage. They would pay off in Brazil.</p>
-    <p>In 2033 we changed course. We started buying those robots, rebuilding them, and putting them back to work, first in a coffee cooperative in Espírito Santo, then wherever the harvest goes.</p>
+    <p>In 2029 I started small, refurbishing used robot arms for those warehouses. Then, running robot fleets abroad, I watched humanoids that still worked get pulled off the floor every time a new model shipped. They no longer paid off against a US wage. They would in Brazil. In 2033 we started bringing them home.</p>
     <p class="letter-punch">A robot that no longer pays off in Ohio still pays off in Marechal Floriano.</p>
     <p class="sign">Rafael Klippel, founder and CEO</p>
   </div>
@@ -431,17 +424,33 @@
   <h2 id="inv-problem-title">Brazil has more harvest than hands</h2>
   <div class="fact-grid">
     <article><p class="fact">131.6 m tonnes</p><p>of grain with no storage space in the 2025/26 season. Every new warehouse needs people to run it.</p></article>
-    <article><p class="fact">94.8%</p><p>of farm employers reported trouble hiring in 2026, and 84.3% were working short-staffed (CNA and Cepea/USP).</p></article>
-    <article><p class="fact">394 deaths</p><p>in grain storage between 2021 and 2025, according to labor inspectors. 61% happened in confined spaces.</p></article>
+    <article><p class="fact">44.5%</p><p>of farm producers named labor as their main challenge in 2026, ahead of costs, weather and prices (CNA and Cepea/USP).</p></article>
+    <article><p class="fact">2.8×</p><p>the salary on paper is what a formal worker can cost the employer once taxes and benefits are added (FGV and CNI).</p></article>
     <article><p class="fact">12 years</p><p>is the working life the IFR assumes for an industrial robot. A fleet that upgrades every three or four years retires machines with most of that life left.</p></article>
   </div>
-  <p class="section-lede">Meanwhile, rich-country fleets will start replacing millions of working humanoids. A robot that no longer pays off against a US wage still pays off against the cost of a shift in Brazil, where a formal worker can cost the employer up to 2.8 times the salary on paper.</p>
+  <p class="section-lede">The customer view shows what the work costs people. For an investor, the point is the mismatch: rich-country fleets retire robots with years of work left, and Brazil is short of hands that cost far more than their salary.</p>
 </section>
 
 <!-- WHY 2035 -->
 <section class="why" id="why" aria-labelledby="why-title">
   <h2 id="why-title">Why this company could only start now</h2>
   <p class="section-lede">Four things had to be true at the same time. The first signs were already visible in 2026.</p>
+  <figure class="cross" id="cross">
+    <figcaption>
+      <h3>The year a robot got cheaper than a shift</h3>
+      <p>Monthly rent Rerunn needs to charge for one robot, against the cost of one warehouse worker per month. The robot works about 1.6 shifts.</p>
+      <ul class="cross-legend"><li><span class="sw sw-robot"></span>Rerunn robot, rent per month</li><li><span class="sw sw-person"></span>One warehouse shift per month</li></ul>
+    </figcaption>
+    <div class="cross-plot">
+      <svg id="cross-svg" viewBox="0 0 720 340" role="img" aria-labelledby="cross-t cross-d">
+        <title id="cross-t">Robot rent versus the cost of a warehouse shift, 2026 to 2035</title>
+        <desc id="cross-d">The robot line starts near R$5,100 a month in 2026 and falls to R$2,800 in 2035. The shift stays at about R$3,500. The lines cross around 2032.</desc>
+      </svg>
+      <div class="cross-tip" id="cross-tip" hidden></div>
+    </div>
+    <p class="fine">Projection. Robot rent is our 2035 base-case rent scaled by Goldman Sachs’ forecast for the average humanoid price (about US$42 thousand in 2025, US$21 thousand in 2035). The shift is kept at its 2026 cost in 2026 reais, so real wage growth would make the crossing come sooner.</p>
+    <table class="sr-only" id="cross-table"></table>
+  </figure>
   <div class="why-grid">
     <article>
       <h3>Robot brains became software</h3>
@@ -456,7 +465,7 @@
     <article>
       <h3>Brazil ran out of hands</h3>
       <p>The interior is aging and young people leave. Farmers named the lack of workers as their main operational problem, while the country kept harvesting far more grain than it could store.</p>
-      <p class="signal">2026 signal: 44.5% of producers named labor as their main challenge, ahead of costs, weather and prices (CNA/Cepea). IBGE projected the population to peak in 2041.</p>
+      <p class="signal">2026 signal: IBGE projected the population to peak in 2041, with the share of people aged 60 or more already up from 8.7% in 2000 to 15.6% in 2023.</p>
     </article>
     <article>
       <h3>The rule changed</h3>
@@ -548,7 +557,7 @@
 <!-- SCENARIOS -->
 <section class="numbers" id="scenarios" aria-labelledby="numbers-title">
   <h2 id="numbers-title">Four worlds, including the bad ones</h2>
-  <p class="section-lede">Owning robots works only if they are cheap to bring back and stay busy. Here is the model under four different versions of 2035.</p>
+  <p class="section-lede">Owning robots works only if they are cheap to bring back and stay busy. Pick a version of 2035, then move the three numbers that matter most and watch one robot’s economics change.</p>
   <div class="scenario-ui">
     <div class="scenario-tabs" role="tablist" aria-label="Scenarios">
       <button role="tab" id="sc-optimistic" aria-selected="false" tabindex="-1" aria-controls="sc-panel" data-sc="optimistic">Optimistic</button>
@@ -558,7 +567,22 @@
     </div>
     <div class="scenario-panel" id="sc-panel" role="tabpanel" aria-labelledby="sc-base">
       <p class="sc-world" id="sc-world"></p>
-      <dl class="sc-metrics" id="sc-metrics"></dl>
+      <div class="calc">
+        <div class="calc-in">
+          <div class="calc-row"><label for="in-capex">Cost to bring a robot back</label><output id="out-capex" for="in-capex"></output><input type="range" id="in-capex" min="25000" max="110000" step="250"></div>
+          <div class="calc-row"><label for="in-rent">Monthly rent</label><output id="out-rent" for="in-rent"></output><input type="range" id="in-rent" min="1500" max="3600" step="50"></div>
+          <div class="calc-row"><label for="in-util">Months rented per year</label><output id="out-util" for="in-util"></output><input type="range" id="in-util" min="40" max="95" step="1"></div>
+          <p class="fine" id="calc-note"></p>
+        </div>
+        <div class="calc-out">
+          <div class="life" aria-hidden="true">
+            <div class="life-track"><span class="life-fill" id="life-fill"></span><span class="life-mark" id="life-mark"></span></div>
+            <div class="life-scale" id="life-scale"></div>
+          </div>
+          <p class="life-cap" id="life-cap"></p>
+          <dl class="sc-metrics" id="sc-metrics"></dl>
+        </div>
+      </div>
       <p class="sc-take" id="sc-take"></p>
     </div>
   </div>

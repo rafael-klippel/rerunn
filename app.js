@@ -204,8 +204,87 @@
       .map(([k, n]) => `<li><span>${stateNames[k]}</span><span>${fmt(n)}</span></li>`).join("");
     slider.setAttribute("aria-valuetext", mo.m + " 2035, " + fmt(working) + " robots working");
   }
-  slider.addEventListener("input", () => showMonth(+slider.value));
-  showMonth(+slider.value);
+  // Counter that rolls from its old value to the new one
+  function rollNumber(el, to, ms = 700) {
+    const from = +(el.dataset.v || el.textContent.replace(/[^0-9.-]/g, "")) || 0;
+    el.dataset.v = to;
+    if (reduce || from === to) { el.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  // Red dots travel from states that lose robots to states that gain them (one dot ≈ 100 robots)
+  const flowLayer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  mapSvg.appendChild(flowLayer);
+  const centre = (k) => [tiles[k][0] * S + T / 2, tiles[k][1] * S + T / 2];
+  function moveRobots(prev, next) {
+    if (reduce || !prev) return;
+    const delta = {};
+    Object.keys(tiles).forEach((k) => { const d = (next.d[k] || 0) - (prev.d[k] || 0); if (d) delta[k] = d; });
+    const working = (m) => Object.values(m.d).reduce((a, b) => a + b, 0);
+    const hubD = working(prev) - working(next); // robots going into (+) or out of (−) the Vitória hub
+    const out = [], into = [];
+    Object.entries(delta).forEach(([k, d]) => (d < 0 ? out : into).push([k, Math.abs(d)]));
+    if (hubD > 0) into.push(["ES", hubD]); else if (hubD < 0) out.push(["ES", -hubD]);
+    let oi = 0, ii = 0, pairs = [];
+    while (oi < out.length && ii < into.length) {
+      const n = Math.min(out[oi][1], into[ii][1]);
+      if (out[oi][0] !== into[ii][0]) pairs.push([out[oi][0], into[ii][0], n]);
+      out[oi][1] -= n; into[ii][1] -= n;
+      if (!out[oi][1]) oi++; if (!into[ii][1]) ii++;
+    }
+    pairs.forEach(([a, b, n]) => {
+      const dots = Math.max(1, Math.min(6, Math.round(n / 100)));
+      const [x0, y0] = centre(a), [x1, y1] = centre(b);
+      const mx = (x0 + x1) / 2 - (y1 - y0) * 0.25, my = (y0 + y1) / 2 + (x1 - x0) * 0.25;
+      for (let i = 0; i < dots; i++) {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("r", 5); c.setAttribute("class", "flow-dot");
+        flowLayer.appendChild(c);
+        const anim = c.animate([
+          { transform: `translate(${x0}px, ${y0}px)`, opacity: 0 },
+          { transform: `translate(${mx}px, ${my}px)`, opacity: 1, offset: 0.5 },
+          { transform: `translate(${x1}px, ${y1}px)`, opacity: 0 },
+        ], { duration: 1100, delay: i * 90, easing: "ease-in-out", fill: "both" });
+        anim.onfinish = () => { c.remove(); const g = document.getElementById("t-" + b); g.classList.remove("pulse"); void g.getBBox(); g.classList.add("pulse"); };
+      }
+    });
+  }
+  let shownMonth = null;
+  const baseShowMonth = showMonth;
+  function goMonth(i) {
+    const prev = shownMonth;
+    baseShowMonth(i);
+    shownMonth = months[i];
+    let w = 0; Object.values(months[i].d).forEach((n) => (w += n));
+    rollNumber(document.getElementById("fleet-working"), w);
+    rollNumber(document.getElementById("fleet-hub"), FLEET - w);
+    moveRobots(prev, months[i]);
+  }
+  // Autoplay: the year plays once the map is on screen; touching the slider takes over
+  const playBtn = document.getElementById("fleet-play");
+  let timer = null, userTook = false;
+  function play(on) {
+    clearInterval(timer); timer = null;
+    playBtn.setAttribute("aria-pressed", on);
+    playBtn.textContent = on ? "Pause" : "Play the year";
+    if (!on) return;
+    timer = setInterval(() => { slider.value = (+slider.value + 1) % 12; goMonth(+slider.value); }, 1800);
+  }
+  playBtn.addEventListener("click", () => { userTook = true; play(!timer); });
+  slider.addEventListener("input", () => { userTook = true; play(false); goMonth(+slider.value); });
+  slider.value = 0;
+  goMonth(0);
+  if (!reduce) {
+    new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting && !userTook && !timer) play(true);
+      if (!e.isIntersecting && timer) play(false);
+    }), { threshold: 0.5 }).observe(document.querySelector(".fleet-ui"));
+  }
 
   /* ---------- Robot profiles ---------- */
   const avatar = (id) => `<img src="images/avatar-${id.slice(3)}.webp" alt="" width="144" height="144" loading="lazy">`;
@@ -227,46 +306,192 @@
       <div class="skills">${p.skills.map((s) => `<span>${s}</span>`).join("")}</div>
     </article>`).join("");
 
-  /* ---------- Scenarios ---------- */
+  /* ---------- Scenarios + live unit economics (same model as the Python file used for the case) ---------- */
+  const SHIFT = 1947 * 1.8; // cost of one warehouse shift per month, 2026 reais
   const sc = {
     optimistic: {
       world: "Robot brains run on any body, retired humanoids flood the market, and Brazil’s remanufacturing rule arrives early. The real holds at R$5 per dollar.",
-      m: [["Cost to bring a robot back", "R$ 32,500"], ["Monthly rent", "R$ 3,200"], ["Cheaper than the same work by people", "50%"], ["Months rented per year", "90%"], ["Payback per robot", "1.3 years", "good"], ["Yearly return per robot", "76%", "good"], ["Fleet in 2035", "6,000"], ["Revenue in 2035", "R$ 207 m"]],
+      p: { capex: 32500, rent: 3200, util: 90, rph: 1.1, life: 5, resale: 15000, on: 800, off: 300, fleet: 6000 },
       take: "Everything breaks our way. Growth is limited by how fast we can rebuild robots, not by demand.",
     },
     base: {
       world: "Retired humanoids sell for about US$5,000, a robot is 80% as productive as a person per hour, and the real trades at R$5.50 per dollar.",
-      m: [["Cost to bring a robot back", "R$ 46,750"], ["Monthly rent", "R$ 2,800"], ["Cheaper than the same work by people", "50%"], ["Months rented per year", "80%"], ["Payback per robot", "2.7 years"], ["Yearly return per robot", "24%", "good"], ["Fleet in 2035", "3,000"], ["Revenue in 2035", "R$ 81 m"]],
+      p: { capex: 46750, rent: 2800, util: 80, rph: 1.25, life: 4, resale: 12000, on: 900, off: 300, fleet: 3000 },
       take: "A healthy rental business. Each robot pays for itself in under three years and earns about 1.8 times its cost over its second run, counting resale.",
     },
     pessimistic: {
       world: "Retired robots stay expensive, the real weakens to R$6 per dollar, and robots stay slower than people for longer.",
-      m: [["Cost to bring a robot back", "R$ 66,000"], ["Monthly rent", "R$ 2,300"], ["Cheaper than the same work by people", "51%"], ["Months rented per year", "65%"], ["Payback per robot", "7.6 years", "bad"], ["Yearly return per robot", "−16%", "bad"], ["Fleet in 2035", "1,200"], ["Revenue in 2035", "R$ 21 m"]],
+      p: { capex: 66000, rent: 2300, util: 65, rph: 1.5, life: 4, resale: 6000, on: 1000, off: 350, fleet: 1200 },
       take: "No single fix saves this world. Charging R$3,000, keeping robots for six years and keeping them busy 75% of the time, all together, bring the return back to 15% with a 3.9-year payback. We have to be good at all three.",
     },
     doom: {
       world: "Manufacturers lock new brains to new bodies, Brazil blocks used imports, and our robots are stuck with old intelligence. The real falls to R$7 per dollar.",
-      m: [["Cost to bring a robot back", "R$ 98,000"], ["Monthly rent", "R$ 1,800"], ["Cheaper than the same work by people", "49%"], ["Months rented per year", "50%"], ["Payback per robot", "Never", "bad"], ["Yearly return per robot", "−69%", "bad"], ["Fleet in 2035", "300"], ["Revenue in 2035", "R$ 3 m"]],
+      p: { capex: 98000, rent: 1800, util: 50, rph: 2, life: 3, resale: 2000, on: 1300, off: 400, fleet: 300 },
       take: "Owning robots stops making sense, so we stop owning them. Plan B: sell what is hard to copy — certification, the warehouse kit, field maintenance, and the software that moves fleets with the harvest — to whoever still runs robots in Brazil.",
     },
   };
+  const inCapex = document.getElementById("in-capex"), inRent = document.getElementById("in-rent"), inUtil = document.getElementById("in-util");
+  const money = (n) => "R$ " + fmt(Math.round(n));
+  let cur = sc.base, curKey = "base", edited = false;
+  function irr(cfs) {
+    const f = (r) => cfs.reduce((a, c, i) => a + c / Math.pow(1 + r, i), 0);
+    let lo = -0.99, hi = 3;
+    if (f(lo) < 0) return null;
+    for (let k = 0; k < 120; k++) { const m = (lo + hi) / 2; if (f(m) > 0) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  }
+  function compute() {
+    const p = cur.p, capex = +inCapex.value, rent = +inRent.value, u = +inUtil.value / 100;
+    document.getElementById("out-capex").textContent = money(capex);
+    document.getElementById("out-rent").textContent = money(rent);
+    document.getElementById("out-util").textContent = Math.round(u * 100) + "%";
+    const rev = rent * 12 * u, opex = p.on * 12 * u + p.off * 12 * (1 - u), c = rev - opex;
+    const payback = c > 0 ? capex / c : Infinity;
+    const cfs = [-capex]; for (let y = 1; y <= p.life; y++) cfs.push(c + (y === p.life ? p.resale : 0));
+    const r = irr(cfs), mult = (c * p.life + p.resale) / capex;
+    const people = (2 / p.rph) * SHIFT, cheaper = 1 - rent / people;
+    const revenue = p.fleet * rev;
+    const pbText = payback > 15 ? "Never" : payback.toFixed(1) + " years";
+    const cls = (good, bad) => (good ? "good" : bad ? "bad" : "");
+    document.getElementById("sc-metrics").innerHTML = [
+      ["Payback per robot", pbText, cls(payback <= 3, payback > p.life)],
+      ["Yearly return per robot", r === null ? "Below −99%" : Math.round(r * 100).toString().replace("-", "−") + "%", cls(r !== null && r >= 0.15, r === null || r < 0)],
+      ["Money back over its run", mult.toFixed(1) + "×", cls(mult >= 1.5, mult < 1)],
+      ["Earned per robot per year", money(c), cls(false, c <= 0)],
+      ["Cheaper than the same work by people", Math.round(cheaper * 100) + "%", cls(false, cheaper < 0)],
+      ["Revenue in 2035, " + fmt(p.fleet) + " robots", "R$ " + (revenue / 1e6).toFixed(revenue < 1e7 ? 1 : 0) + " m", ""],
+    ].map(([k, v, c2]) => `<div><dt>${k}</dt><dd class="${c2}">${v}</dd></div>`).join("");
+    // payback against the robot's working life with us
+    const span = p.life + 1;
+    document.getElementById("life-scale").innerHTML = Array.from({ length: span + 1 }, (_, i) => `<span>${i === 0 ? "Bought" : i + "y"}</span>`).join("");
+    const pct = Math.min(100, (payback / span) * 100);
+    const fill = document.getElementById("life-fill");
+    fill.style.width = pct + "%"; fill.classList.toggle("late", payback > p.life);
+    document.getElementById("life-mark").style.left = `calc(${(p.life / span) * 100}% - 1px)`;
+    document.getElementById("life-cap").textContent = payback > p.life
+      ? `It does not pay for itself before it leaves our fleet in year ${p.life}.`
+      : `Pays for itself in ${payback.toFixed(1)} years, then earns for ${(p.life - payback).toFixed(1)} more before its third run.`;
+    document.getElementById("calc-note").textContent = `Running costs, a ${p.life}-year life with us and a ${money(p.resale)} resale come from the ${edited ? "scenario you started from" : "scenario"}. All in 2026 reais.`;
+    if (edited) document.getElementById("sc-take").textContent = `Your version of ${curKey === "doom" ? "the end of the world" : "the " + curKey + " case"}: ` + (payback > p.life ? "this robot never pays back. Something else has to change." : `each robot pays back in ${payback.toFixed(1)} years and returns ${mult.toFixed(1)} times its cost.`);
+  }
   const scTabs = document.querySelectorAll(".scenario-tabs [role=tab]");
   function showScenario(key) {
-    const s = sc[key];
-    document.getElementById("sc-world").textContent = s.world;
-    document.getElementById("sc-metrics").innerHTML = s.m.map(([k, v, c]) => `<div><dt>${k}</dt><dd class="${c || ""}">${v}</dd></div>`).join("");
-    document.getElementById("sc-take").textContent = s.take;
+    cur = sc[key]; curKey = key; edited = false;
+    inCapex.value = cur.p.capex; inRent.value = cur.p.rent; inUtil.value = cur.p.util;
+    document.getElementById("sc-world").textContent = cur.world;
+    document.getElementById("sc-take").textContent = cur.take;
     scTabs.forEach((t) => {
       const on = t.dataset.sc === key;
       t.setAttribute("aria-selected", on);
       t.tabIndex = on ? 0 : -1;
       if (on) document.getElementById("sc-panel").setAttribute("aria-labelledby", t.id);
     });
+    compute();
   }
+  [inCapex, inRent, inUtil].forEach((el) => el.addEventListener("input", () => { edited = true; compute(); }));
   setupTabs(scTabs, (t) => showScenario(t.dataset.sc));
   showScenario("base");
 
   document.querySelectorAll(".photo img").forEach(watchPhoto);
+
+  /* ---------- Why now: robot rent falls below the cost of a shift (drawn as you scroll) ---------- */
+  (function crossChart() {
+    const svg = document.getElementById("cross-svg");
+    if (!svg) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const years = []; for (let y = 2026; y <= 2035; y++) years.push(y);
+    const asp = (y) => 41.8 * Math.pow(21.3 / 41.8, (y - 2025) / 10); // Goldman Sachs average humanoid price, US$ thousand
+    const shift = Math.round(SHIFT);
+    const data = years.map((y) => ({ y, robot: Math.round((2800 * asp(y)) / asp(2035) / 10) * 10, person: shift }));
+    let W, H, L, R, Tp = 16, B = 34, yMax = 6000, builtW = 0, line, head, xm, ar, len, cross = null;
+    const X = (y) => L + ((y - 2026) / 9) * (W - L - R), Y = (v) => Tp + (1 - v / yMax) * (H - Tp - B);
+    for (let i = 1; i < data.length; i++) {
+      const a = data[i - 1], b = data[i];
+      if (a.robot > shift && b.robot <= shift) cross = a.y + (a.robot - shift) / (a.robot - b.robot);
+    }
+    const tip = document.getElementById("cross-tip");
+    function build() {
+    const box = svg.parentElement.clientWidth;
+    if (!box) return false;
+    builtW = box;
+    W = Math.max(320, Math.min(760, box)); H = W < 500 ? 260 : 340; L = W < 500 ? 44 : 56; R = W < 500 ? 76 : 110;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.querySelectorAll("g, line, polyline, polygon, text, circle, rect").forEach((n) => n.remove());
+    let g = "";
+    g += '<g class="grid">' + [0, 2000, 4000, 6000].map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`).join("") + "</g>";
+    g += '<g class="axis">' + [0, 2000, 4000, 6000].map((v) => `<text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v ? "R$ " + v / 1000 + "k" : "0"}</text>`).join("");
+    g += years.filter((y) => y % 3 === 2 || y === 2035).map((y) => `<text x="${X(y)}" y="${H - 10}" text-anchor="middle">${y}</text>`).join("") + "</g>";
+    const pts = data.map((d) => `${X(d.y)},${Y(d.robot)}`).join(" ");
+    // shaded gap after the crossing = what a customer saves
+    const after = data.filter((d) => d.y >= Math.ceil(cross));
+    const area = `${X(cross)},${Y(shift)} ` + after.map((d) => `${X(d.y)},${Y(d.robot)}`).join(" ") + " " + after.slice().reverse().map((d) => `${X(d.y)},${Y(shift)}`).join(" ");
+    g += `<polygon class="area-save" points="${area}" opacity="0"/>`;
+    g += `<line class="l-person" x1="${X(2026)}" x2="${X(2035)}" y1="${Y(shift)}" y2="${Y(shift)}"/>`;
+    g += `<text class="lbl" x="${X(2035) + 10}" y="${Y(shift) - 6}">Shift</text><text class="lbl" x="${X(2035) + 10}" y="${Y(shift) + 10}" style="font-weight:400">R$ ${fmt(shift)}</text>`;
+    g += `<polyline class="l-robot" points="${pts}"/>`;
+    g += `<text class="lbl" x="${X(2035) + 10}" y="${Y(data[9].robot) + 18}">Robot</text><text class="lbl" x="${X(2035) + 10}" y="${Y(data[9].robot) + 34}" style="font-weight:400">R$ ${fmt(data[9].robot)}</text>`;
+    g += `<circle class="head" r="5" cx="${X(2026)}" cy="${Y(data[0].robot)}"/>`;
+    g += `<g class="xmark" opacity="0"><circle class="x-dot" r="7" cx="${X(cross)}" cy="${Y(shift)}"/><text class="x-lbl" x="${X(cross)}" y="${Y(shift) - 18}" text-anchor="middle">Crosses in ${Math.round(cross)}</text></g>`;
+    g += `<line class="hover-line" y1="${Tp}" y2="${H - B}" opacity="0"/><rect class="hit" x="${L}" y="${Tp}" width="${W - L - R}" height="${H - Tp - B}"/>`;
+    svg.insertAdjacentHTML("beforeend", g);
+    line = svg.querySelector(".l-robot"); head = svg.querySelector(".head"); xm = svg.querySelector(".xmark"); ar = svg.querySelector(".area-save");
+    len = line.getTotalLength();
+    line.style.strokeDasharray = len; line.style.strokeDashoffset = len;
+    const hit = svg.querySelector(".hit"), hl = svg.querySelector(".hover-line");
+    hit.addEventListener("pointermove", (ev) => hover(ev, hl));
+    hit.addEventListener("pointerleave", () => { tip.hidden = true; hl.setAttribute("opacity", 0); });
+    return true;
+    }
+    document.getElementById("cross-table").innerHTML = "<tr><th>Year</th><th>Robot rent</th><th>Shift</th></tr>" + data.map((d) => `<tr><td>${d.y}</td><td>R$ ${fmt(d.robot)}</td><td>R$ ${fmt(d.person)}</td></tr>`).join("");
+    // The robot line draws itself as the chart moves up the screen
+    function draw() {
+      const box = svg.parentElement.clientWidth;
+      if (!box) return;
+      if (box !== builtW && !build()) return;
+      const r = svg.getBoundingClientRect(), vh = window.innerHeight;
+      let p = reduce ? 1 : (vh * 0.85 - r.top) / (vh * 0.55);
+      p = Math.max(0, Math.min(1, p));
+      line.style.strokeDashoffset = len * (1 - p);
+      const pt = line.getPointAtLength(len * p);
+      head.setAttribute("cx", pt.x); head.setAttribute("cy", pt.y);
+      const past = pt.x >= X(cross);
+      xm.setAttribute("opacity", past ? 1 : 0); ar.setAttribute("opacity", past ? Math.min(1, (pt.x - X(cross)) / 120) : 0);
+    }
+    window.addEventListener("scroll", draw, { passive: true });
+    window.addEventListener("resize", draw);
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-switch]")) setTimeout(draw, 60); });
+    draw();
+    // Hover: crosshair and both values for the nearest year
+    function hover(ev, hl) {
+      const r = svg.getBoundingClientRect(), sx = ((ev.clientX - r.left) / r.width) * W;
+      const yr = Math.max(2026, Math.min(2035, Math.round(2026 + ((sx - L) / (W - L - R)) * 9)));
+      const d = data[yr - 2026];
+      hl.setAttribute("x1", X(yr)); hl.setAttribute("x2", X(yr)); hl.setAttribute("opacity", 0.35);
+      tip.hidden = false; tip.style.left = (X(yr) / W) * 100 + "%";
+      tip.innerHTML = `<b>${yr}</b><br>Robot R$ ${fmt(d.robot)}<br>Shift R$ ${fmt(d.person)}`;
+    }
+  })();
+
+  /* ---------- Numbers count up the first time they appear ---------- */
+  const countEls = document.querySelectorAll(".inv-metrics dd, .pain-num, .fact, .compare .big");
+  function countUp(el) {
+    const node = Array.from(el.childNodes).find((n) => n.nodeType === 3 && /\d/.test(n.textContent));
+    if (!node) return;
+    const txt = node.textContent, m = txt.match(/\d[\d,]*(\.\d+)?/);
+    const target = parseFloat(m[0].replace(/,/g, "")), dec = m[1] ? m[1].length - 1 : 0;
+    const pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length);
+    const t0 = performance.now(), ms = 1300;
+    const tick = (now) => {
+      const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 4);
+      node.textContent = pre + (target * e).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + post;
+      if (p < 1) requestAnimationFrame(tick); else node.textContent = txt;
+    };
+    requestAnimationFrame(tick);
+  }
+  if (!reduce) {
+    const cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } }), { threshold: 0.6 });
+    countEls.forEach((el) => cio.observe(el));
+  }
 
   /* ---------- Scroll-triggered moments ---------- */
   const io = new IntersectionObserver((entries) => {
@@ -281,7 +506,40 @@
       io.unobserve(e.target);
     });
   }, { threshold: 0.45 });
-  document.querySelectorAll(".step, .cta").forEach((el) => io.observe(el));
+  document.querySelectorAll(".cta").forEach((el) => io.observe(el));
+
+  /* ---------- How it works: the pinned robot follows the step you are reading ---------- */
+  const hsSteps = Array.from(document.querySelectorAll(".hs-step"));
+  const hsStage = document.querySelector(".how-stage");
+  let hsActive = -1, rebuilt = false;
+  function hsSet(i) {
+    if (i === hsActive) return;
+    hsActive = i;
+    hsSteps.forEach((st, j) => st.classList.toggle("is-active", j === i));
+    document.querySelectorAll(".hs-shot").forEach((f) => f.classList.toggle("is-active", +f.dataset.step === i));
+    document.querySelectorAll(".hs-card").forEach((c) => c.classList.toggle("is-active", +c.dataset.step === i));
+    document.querySelectorAll(".hs-progress li").forEach((li, j) => { li.classList.toggle("is-active", j === i); li.classList.toggle("is-done", j < i); });
+    document.querySelector(".hs-run").textContent = i === 0 ? "Run 1" : i === 1 ? "Between runs" : "Run 2";
+    if (i === 1 && !rebuilt) {
+      rebuilt = true;
+      const card = document.querySelector('.hs-card[data-step="1"]');
+      card.querySelectorAll(".check").forEach((c, k) => setTimeout(() => c.classList.add("on"), reduce ? 0 : 300 + k * 450));
+      const t = card.querySelector(".brain-text");
+      setTimeout(() => { t.textContent = "Brain updated"; t.parentElement.classList.replace("tag-progress", "tag-ok"); }, reduce ? 0 : 3700);
+    }
+  }
+  function hsCheck() {
+    if (!hsSteps.length || !hsSteps[0].offsetParent) return;
+    const vh = window.innerHeight;
+    const mobile = window.innerWidth <= 960;
+    const line = mobile ? hsStage.getBoundingClientRect().bottom + 80 : vh * 0.55;
+    let i = 0;
+    hsSteps.forEach((st, j) => { if (st.getBoundingClientRect().top < line) i = j; });
+    hsSet(i);
+  }
+  window.addEventListener("scroll", hsCheck, { passive: true });
+  window.addEventListener("resize", hsCheck);
+  hsSet(0);
 
   /* ---------- CTA ---------- */
   const reply = document.getElementById("cta-reply");
