@@ -331,7 +331,7 @@
 
     const render = (h) => {
       vcards.forEach((card, j) => {
-        const sx = L.offsets[j] - h; // later years wait on the right and travel left
+        const sx = h - L.offsets[j]; // as on Wispr Flow: the next card rises in from the lower left, the last one leaves up and to the right
         const p = Math.max(0, Math.min(1, (sx + L.rotHalf) / (L.rotHalf * 2)));
         const rot = ROT_IN + (ROT_OUT - ROT_IN) * ease(p);
         const f = L.persp / (L.persp + L.orbit * (1 - Math.cos(rot * RAD)));
@@ -352,7 +352,7 @@
     const loop = (now) => {
       const dt = Math.min(64, now - last); last = now;
       // scrub: the deck eases toward the scroll position instead of jumping to it
-      head = L.smooth ? head + (target - head) * (1 - Math.exp(-dt / 320)) : target;
+      head = L.smooth ? head + (target - head) * (1 - Math.exp(-dt / 180)) : target;
       if (Math.abs(target - head) < 0.3) head = target;
       render(head);
       if (head !== target) requestAnimationFrame(loop); else running = false;
