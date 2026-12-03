@@ -330,9 +330,8 @@
       take: "Owning robots stops making sense, so we stop owning them. Plan B: sell what is hard to copy — certification, the warehouse kit, field maintenance, and the software that moves fleets with the harvest — to whoever still runs robots in Brazil.",
     },
   };
-  const inCapex = document.getElementById("in-capex"), inRent = document.getElementById("in-rent"), inUtil = document.getElementById("in-util");
   const money = (n) => "R$ " + fmt(Math.round(n));
-  let cur = sc.base, curKey = "base", edited = false;
+  let cur = sc.base;
   function irr(cfs) {
     const f = (r) => cfs.reduce((a, c, i) => a + c / Math.pow(1 + r, i), 0);
     let lo = -0.99, hi = 3;
@@ -341,7 +340,7 @@
     return (lo + hi) / 2;
   }
   function compute() {
-    const p = cur.p, capex = +inCapex.value, rent = +inRent.value, u = +inUtil.value / 100;
+    const p = cur.p, capex = p.capex, rent = p.rent, u = p.util / 100;
     document.getElementById("out-capex").textContent = money(capex);
     document.getElementById("out-rent").textContent = money(rent);
     document.getElementById("out-util").textContent = Math.round(u * 100) + "%";
@@ -371,13 +370,11 @@
     document.getElementById("life-cap").textContent = payback > p.life
       ? `It does not pay for itself before it leaves our fleet in year ${p.life}.`
       : `Pays for itself in ${payback.toFixed(1)} years, then earns for ${(p.life - payback).toFixed(1)} more before its third run.`;
-    document.getElementById("calc-note").textContent = `Running costs, a ${p.life}-year life with us and a ${money(p.resale)} resale come from the ${edited ? "scenario you started from" : "scenario"}. All in 2026 reais.`;
-    if (edited) document.getElementById("sc-take").textContent = `Your version of ${curKey === "doom" ? "the end of the world" : "the " + curKey + " case"}: ` + (payback > p.life ? "this robot never pays back. Something else has to change." : `each robot pays back in ${payback.toFixed(1)} years and returns ${mult.toFixed(1)} times its cost.`);
+    document.getElementById("calc-note").textContent = `Also in this scenario: a ${p.life}-year life with us, a ${money(p.resale)} resale and running costs of ${money(p.on)} a month while rented. All in 2026 reais.`;
   }
   const scTabs = document.querySelectorAll(".scenario-tabs [role=tab]");
   function showScenario(key) {
-    cur = sc[key]; curKey = key; edited = false;
-    inCapex.value = cur.p.capex; inRent.value = cur.p.rent; inUtil.value = cur.p.util;
+    cur = sc[key];
     document.getElementById("sc-world").textContent = cur.world;
     document.getElementById("sc-take").textContent = cur.take;
     scTabs.forEach((t) => {
@@ -388,7 +385,6 @@
     });
     compute();
   }
-  [inCapex, inRent, inUtil].forEach((el) => el.addEventListener("input", () => { edited = true; compute(); }));
   setupTabs(scTabs, (t) => showScenario(t.dataset.sc));
   showScenario("base");
 

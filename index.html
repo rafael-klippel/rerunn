@@ -316,16 +316,18 @@
 <!-- STORY -->
 <section class="story" id="story" aria-labelledby="story-title">
   <h2 id="story-title">Why I started Rerunn</h2>
-  <blockquote class="quote">
-    <p>“…their next big market after they’ve solved codegen is going to be robotics.”</p>
-    <footer>Alex Wissner-Gross, on frontier AI labs, Moonshots podcast with Peter H. Diamandis, episode 318, 2026</footer>
-  </blockquote>
   <div class="story-grid">
+  <div class="story-text">
+    <blockquote class="quote">
+      <p>“…their next big market after they’ve solved codegen is going to be robotics.”</p>
+      <footer>Alex Wissner-Gross, on frontier AI labs, Moonshots podcast with Peter H. Diamandis, episode 318, 2026</footer>
+    </blockquote>
   <div class="letter">
     <p>I grew up in Marechal Floriano, in the mountains of Espírito Santo, watching people close to my family work through the coffee harvest and in the warehouses that hold it. The work was heavy, the season was short, and every year it was harder to find hands.</p>
     <p>In 2029 I started small, refurbishing used robot arms for those warehouses. Then, running robot fleets abroad, I watched humanoids that still worked get pulled off the floor every time a new model shipped. They no longer paid off against a US wage. They would in Brazil. In 2033 we started bringing them home.</p>
     <p class="letter-punch">A robot that no longer pays off in Ohio still pays off in Marechal Floriano.</p>
     <p class="sign">Rafael Klippel, founder and CEO</p>
+  </div>
   </div>
   <figure class="photo story-photo" data-name="hero"><img src="images/hero.webp" alt="RX-7741 carrying a coffee sack in a warehouse in the mountains of Espírito Santo" width="900" height="1350" loading="lazy"></figure>
   </div>
@@ -557,7 +559,7 @@
 <!-- SCENARIOS -->
 <section class="numbers" id="scenarios" aria-labelledby="numbers-title">
   <h2 id="numbers-title">Four worlds, including the bad ones</h2>
-  <p class="section-lede">Owning robots works only if they are cheap to bring back and stay busy. Pick a version of 2035, then move the three numbers that matter most and watch one robot’s economics change.</p>
+  <p class="section-lede">Owning robots works only if they are cheap to bring back and stay busy. Here is one robot’s economics under four versions of 2035, built from the same model.</p>
   <div class="scenario-ui">
     <div class="scenario-tabs" role="tablist" aria-label="Scenarios">
       <button role="tab" id="sc-optimistic" aria-selected="false" tabindex="-1" aria-controls="sc-panel" data-sc="optimistic">Optimistic</button>
@@ -569,9 +571,11 @@
       <p class="sc-world" id="sc-world"></p>
       <div class="calc">
         <div class="calc-in">
-          <div class="calc-row"><label for="in-capex">Cost to bring a robot back</label><output id="out-capex" for="in-capex"></output><input type="range" id="in-capex" min="25000" max="110000" step="250"></div>
-          <div class="calc-row"><label for="in-rent">Monthly rent</label><output id="out-rent" for="in-rent"></output><input type="range" id="in-rent" min="1500" max="3600" step="50"></div>
-          <div class="calc-row"><label for="in-util">Months rented per year</label><output id="out-util" for="in-util"></output><input type="range" id="in-util" min="40" max="95" step="1"></div>
+          <dl class="assume">
+            <div><dt>Cost to bring a robot back</dt><dd id="out-capex"></dd></div>
+            <div><dt>Monthly rent</dt><dd id="out-rent"></dd></div>
+            <div><dt>Months rented per year</dt><dd id="out-util"></dd></div>
+          </dl>
           <p class="fine" id="calc-note"></p>
         </div>
         <div class="calc-out">
