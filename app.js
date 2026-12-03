@@ -73,7 +73,7 @@
     picking: {
       name: "Order picking",
       alt: "A robot takes a box from a shelf and places it in a tote in a distribution center",
-      desc: "In distribution centers, robots take items from shelves and fill orders. It was the first job humanoids did for paying customers, back in 2026, and it fills the months between harvests.",
+      desc: "In distribution centers, robots take items from shelves and fill orders. Humanoids first did paid warehouse work in 2024, and today it fills the months between harvests.",
       facts: [["Where", "São Paulo, Rio de Janeiro"], ["Season", "All year, peak in Nov and Dec"], ["Customers", "Retail distribution centers"], ["Robot hours", "16 a day"]],
     },
     night: {
@@ -292,7 +292,7 @@
     { id: "RX-7741", head: "Coffee warehouse hand", open: "Open to night shifts", runs: [["Run 1", "2031–2034", "Moved totes in a fulfillment center, Ohio"], ["Run 2", "2035–", "Cooperative warehouse, Venda Nova do Imigrante, ES", true]], skills: ["60 kg sacks", "Night inventory", "Portuguese voice commands"] },
     { id: "RX-2210", head: "Silo operator", open: "Booked through August", runs: [["Run 1", "2030–2033", "Fed parts to a car assembly line, Germany"], ["Run 2", "2034–", "Grain silos, Sorriso, MT, then Paraná and Rio Grande do Sul", true]], skills: ["Warehouse kit certified", "Grain leveling", "Tethered work"] },
     { id: "RX-0093", head: "Bakery helper", open: "Sold for a third run", closed: true, runs: [["Run 1", "2029–2032", "Assembled electronics, Shenzhen"], ["Run 2", "2033–2035", "Rerunn fleet, coffee and soy warehouses"], ["Run 3", "2035–", "Family bakery, Marechal Floriano, ES", true]], skills: ["Dough handling", "Shelf restocking", "Gentle with customers"] },
-    { id: "RX-5518", head: "Retired for good", open: "Recycled", closed: true, off: true, runs: [["Run 1", "2028–2031", "Loading docks, Texas"], ["Run 2", "2033–2035", "Rerunn fleet, grain warehouses in Goiás"], ["End", "2035", "4.1 kg of copper and 1.2 kg of magnets recovered", true]], skills: ["34,900 working hours", "Parts reused in 6 robots"] },
+    { id: "RX-5518", head: "Retired for good", open: "Recycled", closed: true, off: true, runs: [["Run 1", "2028–2031", "Loading docks, Texas"], ["Run 2", "2033–2035", "Rerunn fleet, grain warehouses in Goiás"], ["End", "2035", "4.1 kg of copper and 1.2 kg of magnets recovered", true]], skills: ["26,800 working hours", "Parts reused in 6 robots"] },
   ];
   document.getElementById("profile-grid").innerHTML = profiles.map((p) => `
     <article class="profile">
@@ -310,22 +310,27 @@
   const SHIFT = 1947 * 1.8; // cost of one warehouse shift per month, 2026 reais
   const sc = {
     optimistic: {
-      world: "Robot brains run on any body, retired humanoids flood the market, and Brazil’s remanufacturing rule arrives early. The real holds at R$5 per dollar.",
+      world: "Robot brains run on any body, retired humanoids flood the market, and Brazil’s remanufacturing rule arrives early. The real holds at R$ 5 per dollar.",
       p: { capex: 32500, rent: 3200, util: 90, rph: 1.1, life: 5, resale: 15000, on: 800, off: 300, fleet: 6000 },
       take: "Everything breaks our way. Growth is limited by how fast we can rebuild robots, not by demand.",
     },
     base: {
-      world: "Retired humanoids sell for about US$5,000, a robot is 80% as productive as a person per hour, and the real trades at R$5.50 per dollar.",
+      world: "Retired humanoids sell for about US$5,000, a robot is 80% as productive as a person per hour, and the real trades at R$ 5.50 per dollar.",
       p: { capex: 46750, rent: 2800, util: 80, rph: 1.25, life: 4, resale: 12000, on: 900, off: 300, fleet: 3000 },
       take: "A healthy rental business. Each robot pays for itself in under three years and earns about 1.8 times its cost over its second run, counting resale.",
     },
     pessimistic: {
-      world: "Retired robots stay expensive, the real weakens to R$6 per dollar, and robots stay slower than people for longer.",
+      world: "Retired robots stay expensive, the real weakens to R$ 6 per dollar, and robots stay slower than people for longer.",
       p: { capex: 66000, rent: 2300, util: 65, rph: 1.5, life: 4, resale: 6000, on: 1000, off: 350, fleet: 1200 },
       take: "No single fix saves this world. Charging R$3,000, keeping robots for six years and keeping them busy 75% of the time, all together, bring the return back to 15% with a 3.9-year payback. We have to be good at all three.",
     },
+    cheapnew: {
+      world: "New humanoids drop to about US$10,000, so fleets abroad sell retired ones for US$2,000. Customers could rent new robots, so we cut our rent to R$ 2,300.",
+      p: { capex: 30250, rent: 2300, util: 80, rph: 1.25, life: 4, resale: 6000, on: 900, off: 300, fleet: 3000 },
+      take: "Cheaper new robots squeeze our rent, but they make retired ones cheaper to buy too. Each robot still pays back in 2.4 years. The real threat is not cheap robots; it is robots we cannot update.",
+    },
     doom: {
-      world: "Manufacturers lock new brains to new bodies, Brazil blocks used imports, and our robots are stuck with old intelligence. The real falls to R$7 per dollar.",
+      world: "Manufacturers lock new brains to new bodies, Brazil blocks used imports, and our robots are stuck with old intelligence. The real falls to R$ 7 per dollar.",
       p: { capex: 98000, rent: 1800, util: 50, rph: 2, life: 3, resale: 2000, on: 1300, off: 400, fleet: 300 },
       take: "Owning robots stops making sense, so we stop owning them. Plan B: sell what is hard to copy — certification, the warehouse kit, field maintenance, and the software that moves fleets with the harvest — to whoever still runs robots in Brazil.",
     },
@@ -369,7 +374,7 @@
     document.getElementById("life-mark").style.left = `calc(${(p.life / span) * 100}% - 1px)`;
     document.getElementById("life-cap").textContent = payback > p.life
       ? `It does not pay for itself before it leaves our fleet in year ${p.life}.`
-      : `Pays for itself in ${payback.toFixed(1)} years, then earns for ${(p.life - payback).toFixed(1)} more before its third run.`;
+      : `Pays for itself in ${payback.toFixed(1)} years, then earns for ${(p.life - payback).toFixed(1)} more years before its third run.`;
     document.getElementById("calc-note").textContent = `Also in this scenario: a ${p.life}-year life with us, a ${money(p.resale)} resale and running costs of ${money(p.on)} a month while rented. All in 2026 reais.`;
   }
   const scTabs = document.querySelectorAll(".scenario-tabs [role=tab]");
@@ -398,8 +403,14 @@
     const years = []; for (let y = 2026; y <= 2035; y++) years.push(y);
     const asp = (y) => 41.8 * Math.pow(21.3 / 41.8, (y - 2025) / 10); // Goldman Sachs average humanoid price, US$ thousand
     const shift = Math.round(SHIFT);
-    const data = years.map((y) => ({ y, robot: Math.round((2800 * asp(y)) / asp(2035) / 10) * 10, person: shift }));
-    let W, H, L, R, Tp = 16, B = 34, yMax = 6000, builtW = 0, line, head, xm, ar, len, cross = null;
+    // Robot cost per shift of work done = monthly rent / shifts of work it does.
+    // Rent scales with the humanoid price; speed goes from a third of a person (2026) to 80% (2035), our assumption.
+    const rph = (y) => 3.0 * Math.pow(1.25 / 3.0, (y - 2026) / 9);
+    const data = years.map((y) => {
+      const rent = (2800 * asp(y)) / asp(2035);
+      return { y, rent: Math.round(rent / 10) * 10, shifts: 2 / rph(y), robot: Math.round(rent / (2 / rph(y)) / 10) * 10, person: shift };
+    });
+    let W, H, L, R, Tp = 16, B = 34, yMax = 8000, builtW = 0, line, head, xm, ar, len, cross = null;
     const X = (y) => L + ((y - 2026) / 9) * (W - L - R), Y = (v) => Tp + (1 - v / yMax) * (H - Tp - B);
     for (let i = 1; i < data.length; i++) {
       const a = data[i - 1], b = data[i];
@@ -414,8 +425,8 @@
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.querySelectorAll("g, line, polyline, polygon, text, circle, rect").forEach((n) => n.remove());
     let g = "";
-    g += '<g class="grid">' + [0, 2000, 4000, 6000].map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`).join("") + "</g>";
-    g += '<g class="axis">' + [0, 2000, 4000, 6000].map((v) => `<text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v ? "R$ " + v / 1000 + "k" : "0"}</text>`).join("");
+    g += '<g class="grid">' + [0, 2000, 4000, 6000, 8000].map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`).join("") + "</g>";
+    g += '<g class="axis">' + [0, 2000, 4000, 6000, 8000].map((v) => `<text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v ? "R$ " + v / 1000 + "k" : "0"}</text>`).join("");
     g += years.filter((y) => y % 3 === 2 || y === 2035).map((y) => `<text x="${X(y)}" y="${H - 10}" text-anchor="middle">${y}</text>`).join("") + "</g>";
     const pts = data.map((d) => `${X(d.y)},${Y(d.robot)}`).join(" ");
     // shaded gap after the crossing = what a customer saves
@@ -423,7 +434,7 @@
     const area = `${X(cross)},${Y(shift)} ` + after.map((d) => `${X(d.y)},${Y(d.robot)}`).join(" ") + " " + after.slice().reverse().map((d) => `${X(d.y)},${Y(shift)}`).join(" ");
     g += `<polygon class="area-save" points="${area}" opacity="0"/>`;
     g += `<line class="l-person" x1="${X(2026)}" x2="${X(2035)}" y1="${Y(shift)}" y2="${Y(shift)}"/>`;
-    g += `<text class="lbl" x="${X(2035) + 10}" y="${Y(shift) - 6}">Shift</text><text class="lbl" x="${X(2035) + 10}" y="${Y(shift) + 10}" style="font-weight:400">R$ ${fmt(shift)}</text>`;
+    g += `<text class="lbl" x="${X(2035) + 10}" y="${Y(shift) - 6}">Person</text><text class="lbl" x="${X(2035) + 10}" y="${Y(shift) + 10}" style="font-weight:400">R$ ${fmt(shift)}</text>`;
     g += `<polyline class="l-robot" points="${pts}"/>`;
     g += `<text class="lbl" x="${X(2035) + 10}" y="${Y(data[9].robot) + 18}">Robot</text><text class="lbl" x="${X(2035) + 10}" y="${Y(data[9].robot) + 34}" style="font-weight:400">R$ ${fmt(data[9].robot)}</text>`;
     g += `<circle class="head" r="5" cx="${X(2026)}" cy="${Y(data[0].robot)}"/>`;
@@ -438,7 +449,7 @@
     hit.addEventListener("pointerleave", () => { tip.hidden = true; hl.setAttribute("opacity", 0); });
     return true;
     }
-    document.getElementById("cross-table").innerHTML = "<tr><th>Year</th><th>Robot rent</th><th>Shift</th></tr>" + data.map((d) => `<tr><td>${d.y}</td><td>R$ ${fmt(d.robot)}</td><td>R$ ${fmt(d.person)}</td></tr>`).join("");
+    document.getElementById("cross-table").innerHTML = "<tr><th>Year</th><th>Robot rent per month</th><th>Shifts of work</th><th>Robot cost per shift</th><th>Person per shift</th></tr>" + data.map((d) => `<tr><td>${d.y}</td><td>R$ ${fmt(d.rent)}</td><td>${d.shifts.toFixed(2)}</td><td>R$ ${fmt(d.robot)}</td><td>R$ ${fmt(d.person)}</td></tr>`).join("");
     // The robot line draws itself once the chart is on screen
     let prog = reduce ? 1 : 0, started = false;
     function paint() {
@@ -468,7 +479,7 @@
       const d = data[yr - 2026];
       hl.setAttribute("x1", X(yr)); hl.setAttribute("x2", X(yr)); hl.setAttribute("opacity", 0.35);
       tip.hidden = false; tip.style.left = (X(yr) / W) * 100 + "%";
-      tip.innerHTML = `<b>${yr}</b><br>Robot R$ ${fmt(d.robot)}<br>Shift R$ ${fmt(d.person)}`;
+      tip.innerHTML = `<b>${yr}</b><br>Robot R$ ${fmt(d.robot)} per shift<br>(rent R$ ${fmt(d.rent)}, ${d.shifts.toFixed(1)} shifts)<br>Person R$ ${fmt(d.person)}`;
     }
   })();
 
@@ -561,8 +572,8 @@
   document.querySelectorAll("[data-cta]").forEach((b) =>
     b.addEventListener("click", () => {
       reply.textContent = b.dataset.cta === "rent"
-        ? "Booked: one robot for the 2035 coffee harvest. Rerunn is a concept, so it won’t show up, but thanks for wanting it."
-        : "Noted: we’ll quote a buy-back for your fleet in 2035. Rerunn is a concept, see the note at the bottom of the page.";
+        ? "Booked: one robot for the 2035 coffee harvest. Your field contact will call to plan the season."
+        : "Noted: our buy-back team will send a quote for your fleet within a week.";
     })
   );
 
@@ -577,7 +588,7 @@
   if (vcards.length && reduceMotion) vsec.classList.add("is-static");
   if (vcards.length && !reduceMotion) {
     const GAP_PCT = 14, GAP_PCT_MOBILE = 22, GAP_MIN = 32, GAP_MAX = 160;
-    const SCROLL_RATIO = 0.85, ORBIT_PCT = 65, ORBIT_MIN = 220, PERSP_PCT = 260;
+    const SCROLL_RATIO = 0.6, ORBIT_PCT = 65, ORBIT_MIN = 220, PERSP_PCT = 260;
     const ROT_IN = -50, ROT_OUT = 50, ROT_SPAN_PCT = 210, MIN_W = 768;
     const DECK_GROW = 0.55, DECK_FROM = 1920, DECK_MAX = 2, RAD = Math.PI / 180;
     const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); // power1.inOut

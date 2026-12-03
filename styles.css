@@ -72,7 +72,7 @@ a { color: inherit; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 12px; top: 12px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 10; }
 
-section { padding: clamp(72px, 10vw, 128px) var(--pad); max-width: var(--wrap); margin: 0 auto; }
+section { padding: clamp(56px, 7vw, 96px) var(--pad); max-width: var(--wrap); margin: 0 auto; }
 .section-lede { margin-top: 20px; max-width: 60ch; color: var(--ink-soft); font-size: 20px; }
 .fine { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
 
@@ -712,3 +712,19 @@ section { scroll-margin-top: 76px; }
   .pay-table td:first-child { font-weight: 700; }
   .pay-table td:last-child { margin-top: 4px; font-weight: 650; color: var(--leaf); }
 }
+
+/* Review fixes: summary, company P&L, out-of-story making-of, investor door */
+.hero-door { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 18px; padding: 10px 16px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper-2); font-size: 15px; }
+.hero-door .link-btn { font-weight: 750; }
+.tldr { margin-top: 36px; padding: clamp(20px, 3vw, 28px); background: var(--ink); color: var(--paper); border-radius: var(--radius); }
+.tldr h2 { font-size: 22px; font-stretch: 110%; font-weight: 760; color: var(--soy); }
+.tldr dl { margin: 14px 0 0; display: grid; gap: 0; }
+.tldr dl div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(237,239,234,.18); }
+.tldr dt { font-weight: 700; font-size: 15px; color: #C9D2CB; }
+.tldr dd { margin: 0; font-size: 16px; line-height: 1.45; }
+@media (max-width: 640px) { .tldr dl div { grid-template-columns: 1fr; gap: 2px; } }
+.pnl-wrap { margin-top: 40px; max-width: 760px; }
+.pnl-wrap h3 { font-size: 22px; font-stretch: 108%; font-weight: 760; margin-bottom: 12px; }
+.makingof.outside { max-width: none; margin: 24px clamp(8px, 1.2vw, 16px) 0; border-radius: 28px; background: var(--paper-2); border: 1.5px dashed var(--steel); padding-left: max(var(--pad), calc((100% - var(--wrap)) / 2 + var(--pad))); padding-right: max(var(--pad), calc((100% - var(--wrap)) / 2 + var(--pad))); }
+.outside-tag { display: inline-block; font-size: 14px; font-weight: 700; color: var(--cherry); margin-bottom: 10px; }
+.market-fig .mk-small { font-size: 11px; font-weight: 600; }
