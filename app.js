@@ -72,7 +72,10 @@
     next.onload = next.onerror = () => {
       taskImg.src = `images/task-${key}.webp`;
       taskImg.alt = s.alt;
-      requestAnimationFrame(() => taskImg.classList.remove("swap"));
+      requestAnimationFrame(() => {
+        taskImg.classList.remove("swap");
+        if (!reduce) { taskImg.classList.remove("kb"); void taskImg.offsetWidth; taskImg.classList.add("kb"); }
+      });
     };
     next.src = `images/task-${key}.webp`;
     document.getElementById("task-name").textContent = s.name;
@@ -232,6 +235,21 @@
   showScenario("base");
 
   document.querySelectorAll(".photo img").forEach(watchPhoto);
+
+  /* ---------- Scroll-triggered moments ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add(e.target.classList.contains("cta") ? "in-view" : "run");
+      if (e.target.classList.contains("step")) {
+        e.target.querySelectorAll(".check").forEach((c, i) => setTimeout(() => c.classList.add("on"), reduce ? 0 : 300 + i * 450));
+        const t = e.target.querySelector(".brain-text");
+        if (t) setTimeout(() => { t.textContent = "Brain updated"; t.parentElement.classList.replace("tag-progress", "tag-ok"); }, reduce ? 0 : 3700);
+      }
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.45 });
+  document.querySelectorAll(".step, .cta").forEach((el) => io.observe(el));
 
   /* ---------- CTA ---------- */
   const reply = document.getElementById("cta-reply");

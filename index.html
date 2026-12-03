@@ -46,9 +46,11 @@
   </div>
 
   <div class="hero-stage" aria-label="A retired robot is reactivated for its second run">
-    <figure class="photo hero-photo" data-name="hero">
-      <img src="images/hero.webp" alt="Refurbished humanoid robot RX-7741 holding a 60 kg coffee sack in a warehouse in the mountains of Espírito Santo" width="800" height="1200">
-    </figure>
+    <div class="hero-panel" aria-hidden="true"></div>
+    <div class="hero-bot">
+      <img class="hero-cut" src="images/cut-hero.webp" alt="Refurbished humanoid robot RX-7741 holding a 60 kg coffee sack" width="611" height="1200">
+      <span class="visor-glow" aria-hidden="true"></span>
+    </div>
 
     <div class="plate" aria-live="polite">
       <div class="plate-head">
@@ -78,6 +80,7 @@
       <p class="fine">Average storage assistant salary plus payroll costs.</p>
     </div>
     <div class="compare-col is-robot">
+      <img class="compare-bot" src="images/cut-walk-night.webp" alt="" width="336" height="900" loading="lazy">
       <h3>One Rerunn robot</h3>
       <p class="big">R$ 2,800<span>/month</span></p>
       <div class="bar"><span style="--w:100%"></span></div>
@@ -116,10 +119,10 @@
         <figure class="photo" data-name="step-rebuild"><img src="images/step-rebuild.webp" alt="A technician fits a new hand on a robot in the Rerunn workshop in Vitória" width="1200" height="800" loading="lazy"></figure>
         <div class="mini-plate">
           <p class="mp-title">RX-7741</p>
-          <p class="done">New hands fitted</p>
-          <p class="done">Battery replaced</p>
-          <p class="done">Warehouse kit sealed</p>
-          <p class="mp-tag tag-progress">Updating brain</p>
+          <p class="check">New hands fitted</p>
+          <p class="check">Battery replaced</p>
+          <p class="check">Warehouse kit sealed</p>
+          <p class="mp-tag tag-progress"><span class="brain-text">Updating brain</span><span class="brain-bar" aria-hidden="true"><span></span></span></p>
         </div>
       </div>
     </li>
@@ -134,7 +137,7 @@
           <p class="mp-title">RX-7741</p>
           <p>Coffee warehouse, Espírito Santo</p>
           <p>Next: Bahia soy, March</p>
-          <p class="mp-tag tag-ok">Run 2, working</p>
+          <p class="mp-tag tag-ok"><span class="live-dot" aria-hidden="true"></span>Run 2, working</p>
         </div>
       </div>
     </li>
@@ -298,6 +301,7 @@
     <p>“…their next big market after they’ve solved codegen is going to be robotics.”</p>
     <footer>Alex Wissner-Gross, on frontier AI labs, Moonshots podcast with Peter H. Diamandis, episode 318, 2026</footer>
   </blockquote>
+  <div class="story-grid">
   <div class="letter">
     <p>I grew up in Marechal Floriano, in the mountains of Espírito Santo, watching people close to my family work through the coffee harvest and in the warehouses that hold it. The work was heavy, the season was short, and every year it was harder to find hands.</p>
     <p>In 2029, as I finished college, I started small: refurbishing used robot arms and carts for warehouses in Espírito Santo. Then I went abroad to run robot fleet operations at a large logistics company, while my co-founder kept our operation running back home.</p>
@@ -305,6 +309,8 @@
     <p>In 2033 we changed course. We started buying those robots, rebuilding them, and putting them back to work, first in a coffee cooperative in Espírito Santo, then wherever the harvest goes.</p>
     <p class="letter-punch">A robot that no longer pays off in Ohio still pays off in Marechal Floriano.</p>
     <p class="sign">Rafael Klippel, founder and CEO</p>
+  </div>
+  <figure class="photo story-photo" data-name="hero"><img src="images/hero.webp" alt="RX-7741 carrying a coffee sack in a warehouse in the mountains of Espírito Santo" width="900" height="1350" loading="lazy"></figure>
   </div>
 
   <ol class="timeline">
@@ -355,6 +361,7 @@
     <button class="btn btn-ghost" type="button" data-cta="retire">Retire your fleet with us</button>
   </div>
   <p class="cta-reply" id="cta-reply" role="status"></p>
+  <img class="cta-bot" src="images/cut-walk.webp" alt="" width="330" height="900" loading="lazy">
 </section>
 
 <!-- SOURCES -->
