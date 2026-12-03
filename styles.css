@@ -375,11 +375,37 @@ input[type=range] { width: 100%; margin-top: 10px; accent-color: var(--cherry); 
 .story-photo { aspect-ratio: 2 / 3; position: sticky; top: 96px; }
 .letter-punch { font-stretch: 110%; font-weight: 760; font-size: 26px; line-height: 1.25; letter-spacing: -0.015em; }
 .sign { color: var(--ink-soft); font-size: 16px; }
-.timeline { list-style: none; padding: 0; margin: 64px 0 0; border-top: 1.5px solid var(--ink); }
-.timeline li { display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.timeline .year { font-stretch: 115%; font-weight: 800; font-size: 22px; }
-.timeline li:last-child .year { color: var(--cherry); }
-.timeline p { max-width: 62ch; color: var(--ink-soft); }
+.voices-head { margin-top: 88px; max-width: 640px; }
+.voices-title { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; font-stretch: 112%; letter-spacing: -0.015em; }
+.voices-sub { margin-top: 12px; color: var(--ink-soft); }
+.voices { list-style: none; padding: 0; margin: 36px 0 0; columns: 3 290px; column-gap: 20px; }
+.v-card { break-inside: avoid; margin: 0 0 20px; padding: 24px; border-radius: var(--radius); background: #F6F7F3; border: 1.5px solid var(--line); display: grid; gap: 16px; }
+.v-year { font-size: 15px; font-weight: 700; color: var(--leaf); }
+.v-card blockquote { margin: 0; font-size: 19px; line-height: 1.45; color: var(--ink); }
+.v-who { display: flex; gap: 12px; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); }
+.v-av { flex: none; width: 44px; height: 44px; border-radius: 10px; background: var(--leaf); color: var(--paper); display: grid; place-items: center; font-weight: 700; font-size: 15px; object-fit: cover; }
+img.v-av { background: var(--paper-2); }
+.v-who p { font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
+.v-who strong { display: block; font-size: 15px; color: var(--ink); }
+.v-metric { background: var(--ink); border-color: var(--ink); color: #C9D2CB; }
+.v-metric .v-year { color: var(--soy); }
+.v-metric h4 { font-size: 22px; line-height: 1.15; font-weight: 750; font-stretch: 108%; color: var(--paper); }
+.v-metric p:not(.v-year) { font-size: 16px; line-height: 1.5; }
+.v-metric dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 16px; border-top: 1px solid rgba(237,239,234,.2); }
+.v-metric dt { font-size: 30px; line-height: 1; font-weight: 800; font-stretch: 118%; color: var(--soy); }
+.v-metric dd { margin: 6px 0 0; font-size: 14px; line-height: 1.35; }
+.v-link { color: var(--paper); font-weight: 650; font-size: 15px; text-underline-offset: 4px; }
+.v-link:hover { color: var(--soy); }
+.v-log { background: var(--paper-2); }
+.v-log-head { display: flex; gap: 14px; align-items: center; }
+.v-log-head img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: #F6F7F3; }
+.v-log-head p { font-size: 14px; color: var(--ink-soft); }
+.v-log-head strong { display: block; font-size: 22px; font-weight: 800; font-stretch: 118%; color: var(--ink); }
+.v-log ul { list-style: none; padding: 0; margin: 0; }
+.v-log ul li { display: grid; grid-template-columns: 72px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
+.v-log ul span { font-weight: 700; }
+.v-status { font-size: 15px; font-weight: 650; color: var(--leaf); }
+.v-status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--leaf); vertical-align: 1px; }
 
 /* FAQ */
 .faq details { border-top: 1.5px solid var(--ink); padding: 0; max-width: 820px; }
@@ -442,7 +468,6 @@ input[type=range] { width: 100%; margin-top: 10px; accent-color: var(--cherry); 
   body { font-size: 17px; }
   .compare-grid, .why-grid, .profile-grid { grid-template-columns: 1fr; }
   .sources ul { columns: 1; }
-  .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .foot { grid-template-columns: 1fr; }
   .task-facts div { grid-template-columns: 100px 1fr; }
   .sc-metrics dd { font-size: 22px; }
@@ -542,3 +567,4 @@ input[type=range] { width: 100%; margin-top: 10px; accent-color: var(--cherry); 
   .cta-bot { height: 280px; }
 }
 section { scroll-margin-top: 76px; }
+.v-card > *, .v-card h4, .v-card p { margin: 0; }
