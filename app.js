@@ -293,27 +293,94 @@
     })
   );
 
-  // Voices wall: cards tilt as they enter and settle in the middle of the screen
-  const vcards = Array.from(document.querySelectorAll(".vc"));
-  if (vcards.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let ticking = false;
-    const tilt = () => {
-      ticking = false;
-      const vh = window.innerHeight;
-      const max = window.innerWidth < 640 ? 2 : 5;
-      vcards.forEach((c) => {
-        const r = c.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        let p = (r.top + r.height / 2 - vh / 2) / vh;
-        p = Math.max(-1, Math.min(1, p));
-        const dir = c.classList.contains("side-l") ? -1 : 1;
-        c.style.setProperty("--tilt", (dir * p * max).toFixed(2) + "deg");
-      });
+  // Voices: pinned 3D carousel. Same mechanics as Wispr Flow's testimonial deck:
+  // the stage sticks to the screen, scrolling moves a "head" along a row of cards,
+  // each card rotates on X from -50deg to +50deg around a point behind it.
+  const vsec = document.querySelector(".voices-sec");
+  const vheight = vsec && vsec.querySelector(".vt-height");
+  const vtrack = vsec && vsec.querySelector(".vt-wrap");
+  const vcards = vtrack ? Array.from(vtrack.querySelectorAll(".vc")) : [];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (vcards.length && reduceMotion) vsec.classList.add("is-static");
+  if (vcards.length && !reduceMotion) {
+    const GAP_PCT = 14, GAP_PCT_MOBILE = 22, GAP_MIN = 32, GAP_MAX = 160;
+    const SCROLL_RATIO = 0.85, ORBIT_PCT = 65, ORBIT_MIN = 220, PERSP_PCT = 260;
+    const ROT_IN = -50, ROT_OUT = 50, ROT_SPAN_PCT = 210, MIN_W = 768;
+    const DECK_GROW = 0.55, DECK_FROM = 1920, DECK_MAX = 2, RAD = Math.PI / 180;
+    const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); // power1.inOut
+    let L = null, head = 0, target = 0, last = 0, running = false;
+
+    const build = () => {
+      const vw = window.innerWidth;
+      const mobile = vw < MIN_W;
+      const deck = mobile ? 1 : Math.min(DECK_MAX, Math.max(1, 1 + (vw / DECK_FROM - 1) * DECK_GROW));
+      const widths = vcards.map((c) => (c.offsetWidth || 1) * deck);
+      const sorted = widths.slice().sort((a, b) => a - b);
+      const medW = sorted[Math.floor(sorted.length / 2)];
+      const gap = Math.min(GAP_MAX, Math.max(GAP_MIN, (medW * (mobile ? GAP_PCT_MOBILE : GAP_PCT)) / 100));
+      const offsets = [0];
+      for (let i = 1; i < vcards.length; i++) offsets[i] = offsets[i - 1] + (widths[i - 1] + widths[i]) / 2 + gap;
+      const span = offsets[offsets.length - 1];
+      const orbit = Math.max(ORBIT_MIN, (medW * ORBIT_PCT) / 100);
+      const persp = (medW * PERSP_PCT) / 100;
+      vtrack.style.perspective = persp + "px";
+      vcards.forEach((c) => { c.style.transformOrigin = "50% 50% -" + orbit + "px"; });
+      vheight.style.height = Math.round(vtrack.offsetHeight + span * SCROLL_RATIO) + "px";
+      L = { deck, offsets, span, orbit, persp, rotHalf: (medW * ROT_SPAN_PCT) / 100, smooth: !mobile };
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tilt); } };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    document.addEventListener("click", (e) => { if (e.target.closest("[data-switch]")) setTimeout(tilt, 50); });
-    tilt();
+
+    const render = (h) => {
+      vcards.forEach((card, j) => {
+        const sx = L.offsets[j] - h; // later years wait on the right and travel left
+        const p = Math.max(0, Math.min(1, (sx + L.rotHalf) / (L.rotHalf * 2)));
+        const rot = ROT_IN + (ROT_OUT - ROT_IN) * ease(p);
+        const f = L.persp / (L.persp + L.orbit * (1 - Math.cos(rot * RAD)));
+        card._x = sx;
+        card.style.transform = "translate(-50%, -50%) translate3d(" + (sx / f).toFixed(2) + "px, 0, 0) rotateX(" + rot.toFixed(2) + "deg) scale(" + L.deck + ")";
+      });
+      vcards.slice().sort((a, b) => Math.abs(a._x) - Math.abs(b._x))
+        .forEach((card, rank) => { card.style.zIndex = String(vcards.length - rank); });
+    };
+
+    const readTarget = () => {
+      const r = vheight.getBoundingClientRect();
+      const len = r.height - window.innerHeight;
+      const prog = len > 0 ? Math.max(0, Math.min(1, -r.top / len)) : 0;
+      target = prog * L.span;
+    };
+
+    const loop = (now) => {
+      const dt = Math.min(64, now - last); last = now;
+      // scrub: the deck eases toward the scroll position instead of jumping to it
+      head = L.smooth ? head + (target - head) * (1 - Math.exp(-dt / 320)) : target;
+      if (Math.abs(target - head) < 0.3) head = target;
+      render(head);
+      if (head !== target) requestAnimationFrame(loop); else running = false;
+    };
+    const kick = () => { if (!L) return; readTarget(); if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+
+    const relayout = () => { build(); readTarget(); head = target; render(head); };
+    relayout();
+    window.addEventListener("scroll", kick, { passive: true });
+    let lastW = window.innerWidth, rt = null;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(relayout, 200);
+    });
+    window.addEventListener("load", relayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-switch]")) setTimeout(relayout, 60); });
+
+    // The dark panel's corners flatten as it meets the top and bottom of the screen
+    const MAXR = () => (window.innerWidth > 991 ? 80 : 40);
+    let rt0 = -1, rb0 = -1;
+    const corners = () => {
+      const r = vsec.getBoundingClientRect(), vh = window.innerHeight, m = MAXR();
+      const t = Math.max(0, Math.min(m, r.top)), b = Math.max(0, Math.min(m, vh - r.bottom));
+      rt0 = rt0 < 0 ? t : rt0 + (t - rt0) * 0.16; rb0 = rb0 < 0 ? b : rb0 + (b - rb0) * 0.16;
+      vsec.style.borderRadius = rt0.toFixed(1) + "px " + rt0.toFixed(1) + "px " + rb0.toFixed(1) + "px " + rb0.toFixed(1) + "px";
+      requestAnimationFrame(corners);
+    };
+    requestAnimationFrame(corners);
   }
 })();
