@@ -724,7 +724,13 @@ section { scroll-margin-top: 76px; }
 .tldr dd { margin: 0; font-size: 16px; line-height: 1.45; }
 @media (max-width: 640px) { .tldr dl div { grid-template-columns: 1fr; gap: 2px; } }
 .pnl-wrap { margin-top: 40px; max-width: 760px; }
-.pnl-wrap h3 { font-size: 22px; font-stretch: 108%; font-weight: 760; margin-bottom: 12px; }
+.pnl-wrap h3 { font-size: 26px; font-stretch: 110%; font-weight: 740; }
 .makingof.outside { max-width: none; margin: 24px clamp(8px, 1.2vw, 16px) 0; border-radius: 28px; background: var(--paper-2); border: 1.5px dashed var(--steel); padding-left: max(var(--pad), calc((100% - var(--wrap)) / 2 + var(--pad))); padding-right: max(var(--pad), calc((100% - var(--wrap)) / 2 + var(--pad))); }
 .outside-tag { display: inline-block; font-size: 14px; font-weight: 700; color: var(--cherry); margin-bottom: 10px; }
 .market-fig .mk-small { font-size: 11px; font-weight: 600; }
+
+/* Unit economics and company P&L side by side on wide screens */
+.ledgers { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+.ledgers .ledger-wrap, .ledgers .pnl-wrap { margin-top: 0; max-width: none; }
+.ledgers .pnl-wrap .fine { margin-top: 18px; }
+@media (max-width: 1060px) { .ledgers { grid-template-columns: 1fr; } .ledgers .ledger-wrap, .ledgers .pnl-wrap { max-width: 760px; } }
