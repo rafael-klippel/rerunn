@@ -292,4 +292,28 @@
         : "Noted: we’ll quote a buy-back for your fleet in 2035. Rerunn is a concept, see the note at the bottom of the page.";
     })
   );
+
+  // Voices wall: cards tilt as they enter and settle in the middle of the screen
+  const vcards = Array.from(document.querySelectorAll(".vc"));
+  if (vcards.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let ticking = false;
+    const tilt = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const max = window.innerWidth < 640 ? 2 : 5;
+      vcards.forEach((c) => {
+        const r = c.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        let p = (r.top + r.height / 2 - vh / 2) / vh;
+        p = Math.max(-1, Math.min(1, p));
+        const dir = c.classList.contains("side-l") ? -1 : 1;
+        c.style.setProperty("--tilt", (dir * p * max).toFixed(2) + "deg");
+      });
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tilt); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-switch]")) setTimeout(tilt, 50); });
+    tilt();
+  }
 })();
