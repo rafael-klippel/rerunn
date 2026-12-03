@@ -1,5 +1,37 @@
 (function () {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Customer / investor views ---------- */
+  const views = { customer: document.getElementById("view-customer"), investor: document.getElementById("view-investor") };
+  const navEl = document.querySelector(".nav");
+  function setView(v, opts = {}) {
+    if (!views[v]) v = "customer";
+    document.body.dataset.view = v;
+    Object.entries(views).forEach(([k, el]) => { el.hidden = k !== v; });
+    document.querySelectorAll(".view-switch [data-switch]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.switch === v));
+    document.querySelectorAll(".nav ul[data-for]").forEach((u) => { u.hidden = u.dataset.for !== v; });
+    document.title = v === "investor" ? "Rerunn, investor view" : "Rerunn — every robot deserves an nth run";
+    if (opts.hash !== false) history.replaceState(null, "", v === "investor" ? "#investor" : location.pathname);
+    if (opts.scroll !== false) window.scrollTo({ top: 0, behavior: "instant" });
+    navEl.classList.remove("open");
+    document.querySelector(".menu-btn").setAttribute("aria-expanded", "false");
+  }
+  document.querySelectorAll("[data-switch]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.switch)));
+  document.querySelector("[data-home]").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0 }); });
+  // open the view that holds a deep-linked section
+  const startHash = location.hash.slice(1);
+  const target = startHash && document.getElementById(startHash);
+  if (startHash === "investor" || (target && views.investor.contains(target))) {
+    setView("investor", { hash: false, scroll: false });
+    if (target) setTimeout(() => target.scrollIntoView(), 0);
+  }
+  // mobile menu
+  const menuBtn = document.querySelector(".menu-btn");
+  menuBtn.addEventListener("click", () => {
+    const open = navEl.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  document.querySelectorAll(".nav nav a").forEach((a) => a.addEventListener("click", () => { navEl.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }));
   const fmt = (n) => n.toLocaleString("en-US");
 
   /* ---------- Photos: show a labeled placeholder until an image exists ---------- */
@@ -199,22 +231,22 @@
   const sc = {
     optimistic: {
       world: "Robot brains run on any body, retired humanoids flood the market, and Brazil’s remanufacturing rule arrives early. The real holds at R$5 per dollar.",
-      m: [["Cost to bring a robot back", "R$ 32,500"], ["Monthly rent", "R$ 3,200"], ["Cheaper than a shift by", "50%"], ["Months rented per year", "90%"], ["Payback per robot", "1.3 years", "good"], ["Yearly return per robot", "76%", "good"], ["Fleet in 2035", "6,000"], ["Revenue in 2035", "R$ 207 m"]],
+      m: [["Cost to bring a robot back", "R$ 32,500"], ["Monthly rent", "R$ 3,200"], ["Cheaper than the same work by people", "50%"], ["Months rented per year", "90%"], ["Payback per robot", "1.3 years", "good"], ["Yearly return per robot", "76%", "good"], ["Fleet in 2035", "6,000"], ["Revenue in 2035", "R$ 207 m"]],
       take: "Everything breaks our way. Growth is limited by how fast we can rebuild robots, not by demand.",
     },
     base: {
       world: "Retired humanoids sell for about US$5,000, a robot is 80% as productive as a person per hour, and the real trades at R$5.50 per dollar.",
-      m: [["Cost to bring a robot back", "R$ 46,750"], ["Monthly rent", "R$ 2,800"], ["Cheaper than a shift by", "50%"], ["Months rented per year", "80%"], ["Payback per robot", "2.7 years"], ["Yearly return per robot", "24%", "good"], ["Fleet in 2035", "3,000"], ["Revenue in 2035", "R$ 81 m"]],
+      m: [["Cost to bring a robot back", "R$ 46,750"], ["Monthly rent", "R$ 2,800"], ["Cheaper than the same work by people", "50%"], ["Months rented per year", "80%"], ["Payback per robot", "2.7 years"], ["Yearly return per robot", "24%", "good"], ["Fleet in 2035", "3,000"], ["Revenue in 2035", "R$ 81 m"]],
       take: "A healthy rental business. Each robot pays for itself in under three years and earns about 1.8 times its cost over its second run, counting resale.",
     },
     pessimistic: {
       world: "Retired robots stay expensive, the real weakens to R$6 per dollar, and robots stay slower than people for longer.",
-      m: [["Cost to bring a robot back", "R$ 66,000"], ["Monthly rent", "R$ 2,300"], ["Cheaper than a shift by", "51%"], ["Months rented per year", "65%"], ["Payback per robot", "7.6 years", "bad"], ["Yearly return per robot", "−16%", "bad"], ["Fleet in 2035", "1,200"], ["Revenue in 2035", "R$ 21 m"]],
+      m: [["Cost to bring a robot back", "R$ 66,000"], ["Monthly rent", "R$ 2,300"], ["Cheaper than the same work by people", "51%"], ["Months rented per year", "65%"], ["Payback per robot", "7.6 years", "bad"], ["Yearly return per robot", "−16%", "bad"], ["Fleet in 2035", "1,200"], ["Revenue in 2035", "R$ 21 m"]],
       take: "No single fix saves this world. Charging R$3,000, keeping robots for six years and keeping them busy 75% of the time, all together, bring the return back to 15% with a 3.9-year payback. We have to be good at all three.",
     },
     doom: {
       world: "Manufacturers lock new brains to new bodies, Brazil blocks used imports, and our robots are stuck with old intelligence. The real falls to R$7 per dollar.",
-      m: [["Cost to bring a robot back", "R$ 98,000"], ["Monthly rent", "R$ 1,800"], ["Cheaper than a shift by", "49%"], ["Months rented per year", "50%"], ["Payback per robot", "Never", "bad"], ["Yearly return per robot", "−69%", "bad"], ["Fleet in 2035", "300"], ["Revenue in 2035", "R$ 3 m"]],
+      m: [["Cost to bring a robot back", "R$ 98,000"], ["Monthly rent", "R$ 1,800"], ["Cheaper than the same work by people", "49%"], ["Months rented per year", "50%"], ["Payback per robot", "Never", "bad"], ["Yearly return per robot", "−69%", "bad"], ["Fleet in 2035", "300"], ["Revenue in 2035", "R$ 3 m"]],
       take: "Owning robots stops making sense, so we stop owning them. Plan B: sell what is hard to copy — certification, the warehouse kit, field maintenance, and the software that moves fleets with the harvest — to whoever still runs robots in Brazil.",
     },
   };
