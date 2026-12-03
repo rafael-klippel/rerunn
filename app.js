@@ -439,24 +439,28 @@
     return true;
     }
     document.getElementById("cross-table").innerHTML = "<tr><th>Year</th><th>Robot rent</th><th>Shift</th></tr>" + data.map((d) => `<tr><td>${d.y}</td><td>R$ ${fmt(d.robot)}</td><td>R$ ${fmt(d.person)}</td></tr>`).join("");
-    // The robot line draws itself as the chart moves up the screen
-    function draw() {
+    // The robot line draws itself once the chart is on screen
+    let prog = reduce ? 1 : 0, started = false;
+    function paint() {
       const box = svg.parentElement.clientWidth;
       if (!box) return;
       if (box !== builtW && !build()) return;
-      const r = svg.getBoundingClientRect(), vh = window.innerHeight;
-      let p = reduce ? 1 : (vh * 0.85 - r.top) / (vh * 0.55);
-      p = Math.max(0, Math.min(1, p));
-      line.style.strokeDashoffset = len * (1 - p);
-      const pt = line.getPointAtLength(len * p);
+      line.style.strokeDashoffset = len * (1 - prog);
+      const pt = line.getPointAtLength(len * prog);
       head.setAttribute("cx", pt.x); head.setAttribute("cy", pt.y);
       const past = pt.x >= X(cross);
       xm.setAttribute("opacity", past ? 1 : 0); ar.setAttribute("opacity", past ? Math.min(1, (pt.x - X(cross)) / 120) : 0);
     }
-    window.addEventListener("scroll", draw, { passive: true });
-    window.addEventListener("resize", draw);
-    document.addEventListener("click", (e) => { if (e.target.closest("[data-switch]")) setTimeout(draw, 60); });
-    draw();
+    function run() {
+      if (started) return; started = true;
+      const t0 = performance.now();
+      const step = (now) => { prog = Math.min(1, (now - t0) / 1800); paint(); if (prog < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { paint(); reduce ? paint() : run(); } }), { threshold: 0.45 }).observe(svg.parentElement);
+    window.addEventListener("resize", paint);
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-switch]")) setTimeout(paint, 60); });
+    paint();
     // Hover: crosshair and both values for the nearest year
     function hover(ev, hl) {
       const r = svg.getBoundingClientRect(), sx = ((ev.clientX - r.left) / r.width) * W;
@@ -476,7 +480,7 @@
     const txt = node.textContent, m = txt.match(/\d[\d,]*(\.\d+)?/);
     const target = parseFloat(m[0].replace(/,/g, "")), dec = m[1] ? m[1].length - 1 : 0;
     const pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length);
-    const t0 = performance.now(), ms = 1300;
+    const t0 = performance.now(), ms = 900;
     const tick = (now) => {
       const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 4);
       node.textContent = pre + (target * e).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + post;
@@ -506,29 +510,44 @@
 
   /* ---------- How it works: the pinned robot follows the step you are reading ---------- */
   const hsSteps = Array.from(document.querySelectorAll(".hs-step"));
+  hsSteps.forEach((st, j) => {
+    const shot = document.querySelector(`.hs-shot[data-step="${j}"]`).cloneNode(true);
+    const card = document.querySelector(`.hs-card[data-step="${j}"]`).cloneNode(true);
+    const plate = document.createElement("div");
+    plate.className = "mini-plate";
+    plate.innerHTML = `<p class="mp-title">RX-7741 <span class="hs-run">${["Run 1", "Between runs", "Run 2"][j]}</span></p>`;
+    card.classList.add("is-active");
+    plate.appendChild(card);
+    const box = document.createElement("div");
+    box.className = "hs-inline";
+    box.append(shot, plate);
+    st.prepend(box);
+    shot.querySelectorAll("img").forEach(watchPhoto);
+  });
   const hsStage = document.querySelector(".how-stage");
   let hsActive = -1, rebuilt = false;
   function hsSet(i) {
     if (i === hsActive) return;
     hsActive = i;
     hsSteps.forEach((st, j) => st.classList.toggle("is-active", j === i));
-    document.querySelectorAll(".hs-shot").forEach((f) => f.classList.toggle("is-active", +f.dataset.step === i));
-    document.querySelectorAll(".hs-card").forEach((c) => c.classList.toggle("is-active", +c.dataset.step === i));
+    document.querySelectorAll(".how-stage .hs-shot").forEach((f) => f.classList.toggle("is-active", +f.dataset.step === i));
+    document.querySelectorAll(".how-stage .hs-card").forEach((c) => c.classList.toggle("is-active", +c.dataset.step === i));
     document.querySelectorAll(".hs-progress li").forEach((li, j) => { li.classList.toggle("is-active", j === i); li.classList.toggle("is-done", j < i); });
-    document.querySelector(".hs-run").textContent = i === 0 ? "Run 1" : i === 1 ? "Between runs" : "Run 2";
+    document.querySelector(".how-stage .hs-run").textContent = i === 0 ? "Run 1" : i === 1 ? "Between runs" : "Run 2";
     if (i === 1 && !rebuilt) {
       rebuilt = true;
-      const card = document.querySelector('.hs-card[data-step="1"]');
-      card.querySelectorAll(".check").forEach((c, k) => setTimeout(() => c.classList.add("on"), reduce ? 0 : 300 + k * 450));
-      const t = card.querySelector(".brain-text");
-      setTimeout(() => { t.textContent = "Brain updated"; t.parentElement.classList.replace("tag-progress", "tag-ok"); }, reduce ? 0 : 3700);
+      document.querySelectorAll('.hs-card[data-step="1"]').forEach((card) => {
+        card.classList.add("go");
+        card.querySelectorAll(".check").forEach((c, k) => setTimeout(() => c.classList.add("on"), reduce ? 0 : 300 + k * 450));
+        const t = card.querySelector(".brain-text");
+        setTimeout(() => { t.textContent = "Brain updated"; t.parentElement.classList.replace("tag-progress", "tag-ok"); }, reduce ? 0 : 3700);
+      });
     }
   }
   function hsCheck() {
     if (!hsSteps.length || !hsSteps[0].offsetParent) return;
     const vh = window.innerHeight;
-    const mobile = window.innerWidth <= 960;
-    const line = mobile ? hsStage.getBoundingClientRect().bottom + 80 : vh * 0.55;
+    const line = vh * 0.55;
     let i = 0;
     hsSteps.forEach((st, j) => { if (st.getBoundingClientRect().top < line) i = j; });
     hsSet(i);
