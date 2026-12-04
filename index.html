@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v=10">
-<link rel="stylesheet" href="theme.css?v=10">
+<link rel="stylesheet" href="theme.css?v=11">
 </head>
 <body data-view="customer">
 
@@ -733,23 +733,72 @@
 <section class="makingof outside" id="ai" aria-labelledby="ai-title">
   <p class="outside-tag">Outside the story · written in December 2026</p>
   <h2 id="ai-title">How I made this page</h2>
-  <p class="section-lede">Rerunn is my case for Norte Compass. I built it in a few days working with AI. The ideas and the calls were mine; the AI did the research, the code and the math at a speed I couldn’t alone.</p>
-  <h3 class="mk-sub">Decisions I made</h3>
-  <ul class="money-list">
-    <li><strong>The idea.</strong> After rounds of ideas on health, cybersecurity, chips, energy, copper and robots, I picked robots, then pushed past “a robot distributor” to a company that owns the robots and rents them, the way a car rental company owns its cars.</li>
-    <li><strong>The first customer.</strong> Agricultural warehouses, because people close to my family worked the coffee harvest and its warehouses in Espírito Santo.</li>
-    <li><strong>The trigger.</strong> I heard the podcast line that opens the story and checked the exact words against the episode myself.</li>
-    <li><strong>The name.</strong> I chose Rerunn over Encore and others, with the extra n for the nth life.</li>
-    <li><strong>The worlds.</strong> I asked for an “end of the world” scenario next to the optimistic one, and for the numbers to stay fixed, because this is a study, not a toy.</li>
-    <li><strong>The design.</strong> Two views, customer first; a timeline that moves like Wispr Flow’s; I rejected two versions before it did. Then I tested a black-and-white, dot-matrix look inspired by Nothing’s website in a separate version, and made it the main one.</li>
-  </ul>
-  <h3 class="mk-sub">How I used AI</h3>
-  <ol class="mk-steps">
-    <li><h3>Research</h3><p>Claude searched for every 2026 fact and kept a source for each. I asked for primary sources: ministries, IBGE, IFR, bank reports.</p></li>
-    <li><h3>Numbers</h3><p>The unit economics, the company P&amp;L and the five scenarios were calculated in Python, not estimated. The pessimistic case came out negative, so it stayed.</p></li>
-    <li><h3>Images</h3><p>I generated the 17 images in Gemini from one reference robot, attached to every prompt so it looks the same everywhere. Backgrounds were removed with an AI model (ISNet).</p></li>
-    <li><h3>Build</h3><p>Claude wrote the code and checked screenshots on desktop and mobile. I reviewed every version and asked for changes.</p></li>
-    <li><h3>Independent review</h3><p>I had a second AI agent, with no context, judge the site against the brief alone. It found four wrong facts and several contradictions. All of them are fixed.</p></li>
+  <p class="section-lede">Rerunn is my case for Norte Compass. I built it in about a week. I made the calls; AI did the research, the math, the images and the code.</p>
+  <dl class="mk-stats">
+    <div><dt>Time</dt><dd>1 week</dd></div>
+    <div><dt>Sources checked</dt><dd>24</dd></div>
+    <div><dt>Scenarios calculated</dt><dd>5</dd></div>
+    <div><dt>Images generated</dt><dd>17</dd></div>
+    <div><dt>Wrong facts caught</dt><dd>4</dd></div>
+  </dl>
+  <p class="mk-legend"><span class="mk-who mk-me">Me</span> what I decided <span class="mk-who mk-ai">AI</span> what the AI did</p>
+  <ol class="mk-timeline">
+    <li class="mk-step is-key">
+      <h3>Why robots</h3>
+      <div class="mk-split">
+        <div class="mk-col"><p class="mk-who mk-me">Me</p><p>I compared health, cybersecurity, chips, energy, copper and robots, and picked robots for three reasons. Brazil already lacks people for heavy and dangerous work on farms and in warehouses. Robot prices are falling fast enough to build a business before 2035. And robots at work will be the change people notice most by then.</p></div>
+        <div class="mk-col mk-col-ai"><p class="mk-who mk-ai">AI</p><p>Brought ideas and the 2026 data for each field, so I could compare them side by side.</p></div>
+      </div>
+    </li>
+    <li class="mk-step is-key">
+      <h3>Why used robots</h3>
+      <div class="mk-split">
+        <div class="mk-col"><p class="mk-who mk-me">Me</p><p>I pushed past “a robot distributor” to a company that owns its robots and rents them, the way a car rental company owns its cars. Then I chose robots that rich countries retire over new ones: they cost a fraction of the price, and a second life keeps good robots from becoming electronic waste.</p></div>
+        <div class="mk-col mk-col-ai"><p class="mk-who mk-ai">AI</p><p>Priced a rebuilt robot against a new one and worked out the rent a cooperative can afford.</p></div>
+      </div>
+    </li>
+    <li class="mk-step">
+      <h3>The first customer</h3>
+      <div class="mk-split">
+        <div class="mk-col"><p class="mk-who mk-me">Me</p><p>Agricultural warehouses, because people close to my family worked the coffee harvest and its warehouses in Espírito Santo.</p></div>
+        <div class="mk-col mk-col-ai"><p class="mk-who mk-ai">AI</p><p>Found the data on how heavy, deadly and seasonal that work is.</p></div>
+      </div>
+    </li>
+    <li class="mk-step">
+      <h3>The facts</h3>
+      <div class="mk-split">
+        <div class="mk-col"><p class="mk-who mk-me">Me</p><p>I asked for primary sources: ministries, IBGE, IFR, bank reports. I checked the podcast quote that opens the story against the episode myself.</p></div>
+        <div class="mk-col mk-col-ai"><p class="mk-who mk-ai">AI</p><p>Claude searched every 2026 fact and kept a source for each.</p></div>
+      </div>
+    </li>
+    <li class="mk-step">
+      <h3>The numbers</h3>
+      <div class="mk-split">
+        <div class="mk-col"><p class="mk-who mk-me">Me</p><p>I asked for an “end of the world” scenario next to the optimistic one, and for the numbers to stay fixed, because this is a study, not a toy.</p></div>
+        <div class="mk-col mk-col-ai"><p class="mk-who mk-ai">AI</p><p>Calculated the unit economics, the company P&amp;L and the five scenarios in Python. The pessimistic case came out negative, so it stayed.</p></div>
+      </div>
+    </li>
+    <li class="mk-step">
+      <h3>The name and the images</h3>
+      <div class="mk-split">
+        <div class="mk-col"><p class="mk-who mk-me">Me</p><p>I chose Rerunn over Encore and others, with the extra n for the nth life, and set one reference robot for every picture.</p></div>
+        <div class="mk-col mk-col-ai"><p class="mk-who mk-ai">AI</p><p>Gemini generated the 17 images from that reference. An AI model (ISNet) removed the backgrounds.</p></div>
+      </div>
+    </li>
+    <li class="mk-step">
+      <h3>The design</h3>
+      <div class="mk-split">
+        <div class="mk-col"><p class="mk-who mk-me">Me</p><p>Customer view first. A timeline that moves like Wispr Flow’s, after I rejected two versions. Then a black-and-white, dot-matrix look inspired by Nothing’s website, tested on its own before it became the main one.</p></div>
+        <div class="mk-col mk-col-ai"><p class="mk-who mk-ai">AI</p><p>Claude wrote the code and checked screenshots on desktop and mobile after every change.</p></div>
+      </div>
+    </li>
+    <li class="mk-step">
+      <h3>The review</h3>
+      <div class="mk-split">
+        <div class="mk-col"><p class="mk-who mk-me">Me</p><p>I had a second AI agent, with no context, judge the site against the brief alone.</p></div>
+        <div class="mk-col mk-col-ai"><p class="mk-who mk-ai">AI</p><p>It found four wrong facts and several contradictions. All of them are fixed.</p></div>
+      </div>
+    </li>
   </ol>
   <h3 class="mk-sub">What didn’t work</h3>
   <ul class="money-list">
