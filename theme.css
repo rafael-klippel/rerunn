@@ -540,3 +540,5 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .mk-timeline::before { left: 13px; }
   .mk-step::before { left: -48px; width: 28px; height: 28px; font-size: 14px; }
 }
+
+.plate .plate-unit, .plate .plate-run { white-space: nowrap; font-size: 14px; }
