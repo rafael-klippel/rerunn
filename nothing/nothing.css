@@ -392,3 +392,40 @@ section.voices-sec { margin: 0; border-radius: 0 !important; padding-left: 0; pa
   .inv-metrics dd { font-size: 26px; }
   .plate-unit, .plate-run { font-size: 15px; }
 }
+
+/* ---------- Legibility fixes ---------- */
+/* Light timeline cards inside the black band keep dark text */
+.band-dark :is(.c-paper, .c-soy, .c-sage, .c-steel) {
+  --ink: #000; --ink-soft: #5C5C5C; --line: rgba(0,0,0,.14); --paper-2: #E6E6E6; --leaf: #000; color: #000;
+}
+.band-dark :is(.c-paper, .c-soy, .c-sage, .c-steel) :is(h3, blockquote, strong, p, li, a, span) { color: inherit; }
+.band-dark :is(.c-paper, .c-soy, .c-sage, .c-steel) :is(.vc-year, .vc-role, .vc-name, .vc-who p) { color: #5C5C5C; }
+.band-dark :is(.c-paper, .c-soy, .c-sage, .c-steel) :is(.vc-name strong, .vc-who strong) { color: #000; }
+.band-dark .c-cherry, .band-dark .c-cherry * { color: #fff; }
+.vc-case figure dt, .vc-case figure dd { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.vc-case figure::after { background: linear-gradient(to top, rgba(0,0,0,.92), rgba(0,0,0,.55) 45%, rgba(0,0,0,0) 75%); }
+
+/* Opener titles: a deeper shade under the text, and a soft shadow on the letters */
+.opener::after { background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.72) 30%, rgba(0,0,0,.38) 58%, rgba(0,0,0,0) 82%); }
+.opener h2, .opener-cap { text-shadow: 0 2px 24px rgba(0,0,0,.55); }
+.opener-cap { color: #fff; }
+
+/* Text sitting on photos elsewhere */
+.how .hs-step, .tasks .task-info { background: rgba(0,0,0,.78); }
+
+/* Pricing: the robot stands inside the white card, whole, bottom right */
+.compare-col.is-robot { position: relative; overflow: hidden; padding-right: clamp(150px, 14vw, 200px); }
+.compare-bot { top: auto; bottom: 0; right: clamp(12px, 2vw, 28px); height: 94%; width: auto; }
+@media (max-width: 960px) { .compare-col.is-robot { padding-right: clamp(28px, 3vw, 44px); } }
+.opener::after { background:
+  linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.3) 45%, rgba(0,0,0,0) 70%),
+  linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.72) 30%, rgba(0,0,0,.38) 58%, rgba(0,0,0,0) 82%); }
+.opener-cap { font-size: 13px; font-weight: 700; }
+.vc-case figure dt { font-size: clamp(18px, 1.7vw, 26px); white-space: nowrap; }
+.vc-case figure dl { gap: 14px; }
+.compare .big { font-size: clamp(38px, 4.3vw, 70px); }
+.band-dark :is(.cross, .ledger, .scenario-panel, .profile, .plate, .mini-plate, .tldr, .compare-col.is-robot, .c-paper, .c-soy, .c-sage, .c-steel) :is(.fine, .section-lede) { color: #5C5C5C; }
+.vc-av, .band-dark :is(.c-paper, .c-soy, .c-sage, .c-steel) .vc-av { color: #fff; background: #000; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.opener .opener-cap { font-size: 13px; line-height: 1.4; max-width: 60ch; margin: 0; color: #fff; }
