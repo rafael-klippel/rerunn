@@ -429,3 +429,33 @@ section.voices-sec { margin: 0; border-radius: 0 !important; padding-left: 0; pa
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .opener .opener-cap { font-size: 13px; line-height: 1.4; max-width: 60ch; margin: 0; color: #fff; }
+
+/* Openers v3: the photo sits above, the title sits on black where the photo fades out,
+   so the text never covers what the photo is about */
+.opener { display: flex; flex-direction: column; height: min(100vh, 1040px); height: min(100svh, 1040px); min-height: 560px; }
+.opener::after { content: none; }
+.opener img { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; width: 100%; height: auto; object-fit: cover; object-position: center 55%; }
+.opener figcaption { position: relative; left: auto; right: auto; bottom: auto; z-index: 1; margin-top: -88px; padding: 0 var(--side) clamp(36px, 4.5vw, 64px); background: #000; gap: 14px; }
+.opener figcaption::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 180px; background: linear-gradient(to top, #000 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 100%); pointer-events: none; }
+.opener h2 { font-size: clamp(38px, 5vw, 84px); max-width: 18ch; text-shadow: none; }
+.opener-cap { text-shadow: none; }
+@media (max-width: 640px) {
+  .opener { height: 86vh; height: 86svh; min-height: 520px; }
+  .opener h2 { font-size: clamp(34px, 9.6vw, 52px); }
+  .opener figcaption { margin-top: -56px; }
+  .opener figcaption::before { height: 120px; }
+}
+.opener { height: auto; min-height: 0; }
+.opener img { flex: none; height: min(56.25vw, 86vh); height: min(56.25vw, 86svh); }
+@media (max-width: 640px) {
+  .opener { height: auto; min-height: 0; }
+  .opener img { height: 108vw; }
+}
+.opener img { height: min(56.25vw, 1000px); }
+.opener figcaption { margin-top: -36px; padding-top: 8px; }
+.opener figcaption::before { height: 96px; background: linear-gradient(to top, #000 0%, rgba(0,0,0,.5) 50%, rgba(0,0,0,0) 100%); }
+@media (max-width: 640px) {
+  .opener img { height: 112vw; }
+  .opener figcaption { margin-top: -24px; }
+  .opener figcaption::before { height: 72px; }
+}
