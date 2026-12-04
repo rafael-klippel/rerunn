@@ -487,3 +487,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .opener--over img { object-position: 24% center; }
   .opener--light::after { background: linear-gradient(to bottom, rgba(242,242,242,.88) 0%, rgba(242,242,242,.6) 34%, rgba(242,242,242,0) 52%); }
 }
+
+/* Tasks: the job list is a column on the right side of the photo */
+.tasks .task-ui { position: relative; }
+.tasks .task-tabs {
+  position: absolute; z-index: 2; right: 0; top: calc(28px + min(45vh, 470px)); top: calc(28px + min(45svh, 470px)); transform: translateY(-50%);
+  margin: 0; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 8px; width: 230px;
+  padding: 10px; border-radius: 16px; background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.tasks .task-tabs [role=tab] { width: 100%; text-align: left; padding: 14px 16px; font-size: 13px; border-color: rgba(255,255,255,.25); background: transparent; color: #fff; }
+.tasks .task-tabs [role=tab]:hover:not([aria-selected="true"]) { background: rgba(255,255,255,.12); }
+.tasks .task-tabs [role=tab][aria-selected="true"] { background: #fff; color: #000; border-color: #fff; }
+@media (max-width: 960px) {
+  .tasks .task-tabs { top: 40px; transform: none; right: 0; width: 168px; padding: 6px; gap: 6px; }
+  .tasks .task-tabs [role=tab] { padding: 10px 12px; font-size: 11px; }
+}

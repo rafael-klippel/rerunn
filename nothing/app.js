@@ -131,8 +131,8 @@ const NT_AV = {"7741": "nt-avatar-rx7741", "2210": "nt-avatar-rx2210", "0093": "
       t.addEventListener("click", () => onSelect(t));
       t.addEventListener("keydown", (e) => {
         let j = null;
-        if (e.key === "ArrowRight") j = (i + 1) % arr.length;
-        if (e.key === "ArrowLeft") j = (i - 1 + arr.length) % arr.length;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % arr.length;
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i - 1 + arr.length) % arr.length;
         if (j !== null) { e.preventDefault(); arr[j].focus(); onSelect(arr[j]); }
       });
     });
