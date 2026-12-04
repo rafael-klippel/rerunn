@@ -1,5 +1,5 @@
-/* Rerunn, design test: a monochrome, dot-matrix take inspired by consumer-electronics sites.
-   Loaded after ../styles.css; it only overrides. */
+/* Rerunn theme: a monochrome, dot-matrix look inspired by consumer-electronics sites.
+   Loaded after styles.css; it only overrides. */
 
 @font-face { font-family: "Doto"; font-weight: 700; font-display: swap; src: url("fonts/doto-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Doto"; font-weight: 900; font-display: swap; src: url("fonts/doto-latin-900-normal.woff2") format("woff2"); }

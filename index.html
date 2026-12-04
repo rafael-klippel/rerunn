@@ -12,7 +12,8 @@
 <meta property="og:url" content="https://rafael-klippel.github.io/rerunn/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="theme.css?v=10">
 </head>
 <body data-view="customer">
 
@@ -54,9 +55,9 @@
 </div>
 
 <!-- HERO -->
-<section class="hero" id="top">
+<section class="hero band-dark" id="top">
   <div class="hero-copy">
-    <h1>Robots don’t retire. They rerun.</h1>
+    <h1><span>Robots don’t</span> <span>retire.</span> <span>They rerun.</span></h1>
     <p class="lede">Rerunn buys the humanoid robots that fleets in rich countries replace, rebuilds them in Brazil, and puts them back to work — starting with the warehouse jobs nobody should have to do.</p>
     <div class="actions">
       <a class="btn" href="#start">Rent a robot</a>
@@ -69,7 +70,7 @@
   <div class="hero-stage" aria-label="A retired robot is reactivated for its second run">
     <div class="hero-panel" aria-hidden="true"></div>
     <div class="hero-bot">
-      <img class="hero-cut" src="images/cut-hero.webp" alt="Refurbished humanoid robot RX-7741 holding a 60 kg coffee sack" width="611" height="1200">
+      <img class="hero-cut" src="images/nt-hero-robot-coffee-sack-cutout.webp" alt="Refurbished humanoid robot RX-7741 holding a 60 kg coffee sack" width="484" height="1200">
       <span class="visor-glow" aria-hidden="true"></span>
     </div>
 
@@ -89,13 +90,14 @@
 </section>
 
 <!-- PROBLEM -->
-<section class="safety" id="problem" aria-labelledby="safety-title">
+<section class="band-dark safety" id="problem" aria-labelledby="safety-title">
+  <figure class="opener opener--over opener--light"><img src="images/nt-safety-silo-supervisor.webp" alt="" width="2000" height="1500" loading="lazy"><figcaption><p class="opener-cap">Grain silo, Mato Grosso. The supervisor stays outside.</p><h2 id="safety-title">The work that feeds Brazil is running out of hands.</h2></figcaption></figure>
+
   <div class="safety-inner">
     <div class="safety-text">
-    <h2 id="safety-title">The work that feeds Brazil is running out of hands.</h2>
+    
     <p>Farms, warehouses and distribution centers still run on jobs that are heavy, dangerous, seasonal or far from town. Fewer people take them every year. By 2026, 95% of Brazilian farm employers said they struggled to hire, and 84% were already working short-staffed.</p>
     </div>
-    <figure class="photo safety-photo" data-name="safety"><img src="images/safety.webp" alt="A supervisor outside a silo watches a robot working on the grain inside" width="1200" height="800" loading="lazy"><figcaption>In silos, the work kills. That is where a robot matters most.</figcaption></figure>
   </div>
   <div class="pain-grid">
     <article>
@@ -127,15 +129,15 @@
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="how" id="how" aria-labelledby="how-title">
+<section class="how band-light" id="how" aria-labelledby="how-title">
   <h2 id="how-title">How a robot gets its second run</h2>
   <div class="how-scroll">
     <div class="how-stage">
       <div class="hs-frame">
       <div class="hs-media">
-        <figure class="photo hs-shot is-active" data-step="0" data-name="step-buyback"><img src="images/step-buyback.webp" alt="Retired humanoid robots tagged for pickup in a fulfillment center in Ohio" width="1200" height="800" loading="lazy"></figure>
-        <figure class="photo hs-shot" data-step="1" data-name="step-rebuild"><img src="images/step-rebuild.webp" alt="A technician fits a new hand on a robot in the Rerunn workshop in Vitória" width="1200" height="800" loading="lazy"></figure>
-        <figure class="photo hs-shot" data-step="2" data-name="step-redeploy"><img src="images/step-redeploy.webp" alt="A rebuilt robot arrives by truck at a cooperative for the harvest" width="1200" height="800" loading="lazy"></figure>
+        <figure class="photo hs-shot is-active" data-step="0" data-name="step-buyback"><img src="images/nt-step1-buyback-ohio.webp" alt="Retired humanoid robots tagged for pickup in a fulfillment center in Ohio" width="1264" height="843" loading="lazy"></figure>
+        <figure class="photo hs-shot" data-step="1" data-name="step-rebuild"><img src="images/nt-step2-rebuild-vitoria.webp" alt="A technician replaces a part in a robot’s forearm in the Rerunn workshop in Vitória" width="1200" height="800" loading="lazy"></figure>
+        <figure class="photo hs-shot" data-step="2" data-name="step-redeploy"><img src="images/nt-step3-redeploy-cooperative.webp" alt="A rebuilt robot arrives by truck at a cooperative for the harvest" width="1200" height="800" loading="lazy"></figure>
       </div>
       <div class="mini-plate hs-plate" aria-live="polite">
         <p class="mp-title">RX-7741 <span class="hs-run">Run 1</span></p>
@@ -177,11 +179,11 @@
 </section>
 
 <!-- TASKS -->
-<section class="tasks" id="tasks" aria-labelledby="tasks-title">
+<section class="tasks band-dark" id="tasks" aria-labelledby="tasks-title">
   <h2 id="tasks-title">Pick a job. Watch it get done.</h2>
   <p class="section-lede">Our robots start where the work is heaviest or most dangerous, then follow demand across the year.</p>
   <div class="task-ui">
-    <div class="task-tabs" role="tablist" aria-label="Tasks">
+    <div class="task-tabs" role="tablist" aria-label="Tasks" aria-orientation="vertical">
       <button role="tab" id="tab-silo" aria-controls="panel-task" aria-selected="true" data-task="silo">Silo leveling</button>
       <button role="tab" id="tab-sacks" aria-controls="panel-task" aria-selected="false" tabindex="-1" data-task="sacks">Coffee sacks</button>
       <button role="tab" id="tab-picking" aria-controls="panel-task" aria-selected="false" tabindex="-1" data-task="picking">Order picking</button>
@@ -189,7 +191,7 @@
       <button role="tab" id="tab-unload" aria-controls="panel-task" aria-selected="false" tabindex="-1" data-task="unload">Truck unloading</button>
     </div>
     <div class="task-panel" id="panel-task" role="tabpanel" aria-labelledby="tab-silo">
-      <figure class="photo task-scene" data-name="task-silo"><img id="task-img" src="images/task-silo.webp" alt="" width="1200" height="800"></figure>
+      <figure class="photo task-scene" data-name="task-silo"><img id="task-img" src="images/nt-task-silo-leveling.webp" alt="" width="1264" height="843"></figure>
       <div class="task-info">
         <h3 id="task-name">Silo leveling</h3>
         <p id="task-desc"></p>
@@ -200,8 +202,10 @@
 </section>
 
 <!-- FLEET MAP -->
-<section class="fleet" id="fleet" aria-labelledby="fleet-title">
-  <h2 id="fleet-title">Our robots follow the harvest</h2>
+<section class="band-light fleet" id="fleet" aria-labelledby="fleet-title">
+  <figure class="opener"><img src="images/nt-step3-redeploy-cooperative.webp" alt="" width="1200" height="800" loading="lazy"><figcaption><p class="opener-cap">Coffee cooperative, Espírito Santo. Harvest starts Monday.</p><h2 id="fleet-title">Our robots follow the harvest</h2></figcaption></figure>
+
+  
   <p class="section-lede">A warehouse needs many hands for a few months. So most customers don’t buy a robot: they rent one for the season, and when the season ends, it moves on. Watch a year of 2035 play out, or drag to any month.</p>
   <div class="fleet-ui">
     <div class="map-wrap">
@@ -225,7 +229,7 @@
 </section>
 
 <!-- COMPARISON -->
-<section class="compare" id="pricing" aria-labelledby="compare-title">
+<section class="compare band-dark" id="pricing" aria-labelledby="compare-title">
   <h2 id="compare-title">1.6 shifts of work for less than the price of one.</h2>
   <p class="section-lede">A rebuilt humanoid is slower than a person, so we count it honestly: one robot working 16 hours does the work of about 1.6 warehouse shifts.</p>
   <div class="compare-grid">
@@ -237,7 +241,7 @@
       <p class="fine">Average storage assistant salary × 1.8 for payroll costs. Some studies put the full cost as high as 2.8 times; we use the lower figure.</p>
     </div>
     <div class="compare-col is-robot">
-      <img class="compare-bot" src="images/cut-walk-night.webp" alt="" width="336" height="900" loading="lazy">
+      <img class="compare-bot" src="images/nt-cutout-robot-walking-black.webp" alt="" width="378" height="900" loading="lazy">
       <h3>One Rerunn robot</h3>
       <p class="big">R$ 2,800<span>/month</span></p>
       <div class="bar"><span style="--w:100%"></span></div>
@@ -249,14 +253,14 @@
 </section>
 
 <!-- PROFILES -->
-<section class="profiles" id="meet" aria-labelledby="profiles-title">
+<section class="profiles band-light" id="meet" aria-labelledby="profiles-title">
   <h2 id="profiles-title">Meet the fleet</h2>
   <p class="section-lede">Every robot keeps its record from one run to the next. Customers can read it before they rent.</p>
   <div class="profile-grid" id="profile-grid"></div>
 </section>
 
 <!-- CUSTOMER FAQ -->
-<section class="faq" id="faq" aria-labelledby="faq-title">
+<section class="faq band-dark" id="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">Questions customers ask</h2>
   <details>
     <summary>Is a rebuilt robot safe inside a silo?</summary>
@@ -285,7 +289,7 @@
 </section>
 
 <!-- DOORS -->
-<section class="doors" id="start" aria-label="Next steps">
+<section class="doors band-light" id="start" aria-label="Next steps">
   <div class="door cta" aria-labelledby="cta-title">
     <h2 id="cta-title">Need hands for the next harvest?</h2>
     <div class="actions">
@@ -293,7 +297,7 @@
       <button class="btn btn-ghost" type="button" data-cta="retire">Retire your fleet with us</button>
     </div>
     <p class="cta-reply" id="cta-reply" role="status"></p>
-    <img class="cta-bot" src="images/cut-walk.webp" alt="" width="330" height="900" loading="lazy">
+    <img class="cta-bot" src="images/nt-cutout-robot-walking-white.webp" alt="" width="342" height="900" loading="lazy">
   </div>
   <div class="door door-invest">
     <h2>Want the numbers behind it?</h2>
@@ -309,7 +313,7 @@
 </div>
 
 <!-- INVESTOR HERO -->
-<section class="inv-hero" id="investor-top">
+<section class="inv-hero band-dark" id="investor-top">
   <h1>The business of giving robots a second career.</h1>
   <p class="lede">Rerunn owns a fleet of rebuilt humanoid robots and rents them to Brazilian agribusiness and logistics, moving the fleet with the harvest. This view covers why I started it, why it could only start now, who pays, how big it gets and what could go wrong.</p>
   <dl class="inv-metrics">
@@ -332,8 +336,10 @@
 </section>
 
 <!-- STORY -->
-<section class="story" id="story" aria-labelledby="story-title">
-  <h2 id="story-title">Why I started Rerunn</h2>
+<section class="band-light story" id="story" aria-labelledby="story-title">
+  <figure class="opener"><img src="images/nt-task-coffee-sacks.webp" alt="" width="1264" height="843" loading="lazy"><figcaption><p class="opener-cap">Coffee warehouse, Marechal Floriano. Where Rerunn started.</p><h2 id="story-title">Why I started Rerunn</h2></figcaption></figure>
+
+  
   <div class="story-grid">
   <div class="story-text">
     <blockquote class="quote">
@@ -347,13 +353,13 @@
     <p class="sign">Rafael Klippel, founder and CEO</p>
   </div>
   </div>
-  <figure class="photo story-photo" data-name="hero"><img src="images/hero.webp" alt="RX-7741 carrying a coffee sack in a warehouse in the mountains of Espírito Santo" width="900" height="1350" loading="lazy"></figure>
+  <figure class="photo story-photo" data-name="hero"><img src="images/nt-hero-robot-coffee-sack.webp" alt="RX-7741 carrying a coffee sack in a warehouse in the mountains of Espírito Santo" width="843" height="1264" loading="lazy"></figure>
   </div>
 
 </section>
 
 <!-- VOICES -->
-<section class="voices-sec" id="voices" aria-labelledby="voices-title">
+<section class="voices-sec band-dark" id="voices" aria-labelledby="voices-title">
   <div class="voices-head">
     <p class="voices-kicker">2026 to 2035</p>
     <h2 id="voices-title"><span>From the first people</span><span class="thin">who were there.</span></h2>
@@ -366,7 +372,7 @@
       <div class="vc-who"><span class="vc-av">RK</span><p><strong>Rafael Klippel</strong>19, computer engineering student at Inteli</p></div>
     </li>
     <li class="vc square vc-over">
-      <img src="images/task-sacks.webp" alt="Coffee sacks stacked in a cooperative warehouse" loading="lazy">
+      <img src="images/nt-task-coffee-sacks.webp" alt="Coffee sacks stacked in a cooperative warehouse" loading="lazy">
       <div class="vc-box c-soy">
         <p class="vc-year">2029</p>
         <blockquote>“The first arm they sold us was older than my nephew. It still bags our coffee today.”</blockquote>
@@ -379,7 +385,7 @@
       <div class="vc-who"><span class="vc-av">Co</span><p><strong>Our co-founder</strong>Ran Rerunn from Vitória, 2030–32</p></div>
     </li>
     <li class="vc landscape vc-split c-steel">
-      <img src="images/task-unload.webp" alt="Humanoid robots unloading boxes at a loading dock" loading="lazy">
+      <img src="images/nt-task-truck-unloading.webp" alt="Humanoid robots unloading boxes at a loading dock" loading="lazy">
       <div class="vc-body">
         <p class="vc-year">2032</p>
         <blockquote>“In one week I watched 300 humanoids that still worked get pulled off a single floor. They no longer paid off against a US wage. They would in Brazil.”</blockquote>
@@ -394,12 +400,12 @@
         <blockquote>“We stopped asking who would carry the sacks this harvest.”</blockquote>
         <a class="vc-link" href="#model">See how the model works</a>
       </div>
-      <figure><img src="images/hero.webp" alt="RX-7741 carrying a coffee sack in a warehouse" loading="lazy">
+      <figure><img src="images/nt-hero-robot-coffee-sack.webp" alt="RX-7741 carrying a coffee sack in a warehouse" loading="lazy">
         <dl><div><dt>410,000</dt><dd>sacks moved in the first harvest</dd></div><div><dt>0</dt><dd>people sent inside a silo</dd></div></dl>
       </figure>
     </li>
     <li class="vc square vc-over">
-      <img src="images/safety.webp" alt="A supervisor outside a silo watches a robot working on the grain" loading="lazy">
+      <img src="images/nt-safety-silo-supervisor.webp" alt="A supervisor outside a silo watches a robot working on the grain" loading="lazy">
       <div class="vc-box c-cherry">
         <p class="vc-year">2034</p>
         <blockquote>“For twelve years I carried sacks. Now I watch twenty robots carry them.”</blockquote>
@@ -408,7 +414,7 @@
     </li>
     <li class="vc square vc-log c-paper">
       <p class="vc-year">2034</p>
-      <div class="vc-log-head"><img src="images/avatar-2210.webp" alt="" width="72" height="72" loading="lazy"><p><strong>RX-2210</strong>Work log</p></div>
+      <div class="vc-log-head"><img src="images/nt-avatar-rx2210.webp" alt="" width="72" height="72" loading="lazy"><p><strong>RX-2210</strong>Work log</p></div>
       <ul>
         <li><span>Run 1</span>Fed parts to a car assembly line, Germany</li>
         <li><span>Rebuilt</span>Vitória hub, 19 days, warehouse kit fitted</li>
@@ -417,7 +423,7 @@
       <p class="vc-status">Brain updated. Booked through August.</p>
     </li>
     <li class="vc landscape vc-split c-sage">
-      <img src="images/avatar-0093.webp" alt="RX-0093, now working in a family bakery" loading="lazy">
+      <img src="images/nt-avatar-rx0093.webp" alt="RX-0093, now working in a family bakery" loading="lazy">
       <div class="vc-body">
         <p class="vc-year">2035</p>
         <blockquote>“We bought RX-0093 after its harvest years. It kneads the dough at four in the morning, and my daughter finally gets to sleep.”</blockquote>
@@ -432,7 +438,7 @@
         <blockquote>“Soy in Mato Grosso in February, coffee in Minas and Espírito Santo in June, sugar and ports after that.”</blockquote>
         <a class="vc-link" href="#scenarios">See the scenarios</a>
       </div>
-      <figure><img src="images/step-redeploy.webp" alt="Rebuilt robots leaving the Vitória hub for their next job" loading="lazy">
+      <figure><img src="images/nt-step3-redeploy-cooperative.webp" alt="Rebuilt robots leaving the Vitória hub for their next job" loading="lazy">
         <dl><div><dt>3,000</dt><dd>robots in the fleet</dd></div><div><dt>R$ 81 m</dt><dd>rent a year</dd></div></dl>
       </figure>
     </li>
@@ -440,8 +446,10 @@
 </section>
 
 <!-- INVESTOR PROBLEM -->
-<section class="inv-problem" id="problem-inv" aria-labelledby="inv-problem-title">
-  <h2 id="inv-problem-title">Brazil has more harvest than hands</h2>
+<section class="band-light inv-problem" id="problem-inv" aria-labelledby="inv-problem-title">
+  <figure class="opener"><img src="images/nt-step1-buyback-ohio.webp" alt="" width="1264" height="843" loading="lazy"><figcaption><p class="opener-cap">Fulfillment center, Ohio. Retired in 2034, still working.</p><h2 id="inv-problem-title">Brazil has more harvest than hands</h2></figcaption></figure>
+
+  
   <div class="fact-grid">
     <article><p class="fact">131.6 m tonnes</p><p>of grain with no storage space in the 2025/26 season. Every new warehouse needs people to run it.</p></article>
     <article><p class="fact">44.5%</p><p>of farm producers named labor as their main challenge in 2026, ahead of costs, weather and prices (CNA and Cepea/USP).</p></article>
@@ -452,8 +460,10 @@
 </section>
 
 <!-- WHY 2035 -->
-<section class="why" id="why" aria-labelledby="why-title">
-  <h2 id="why-title">Why this company could only start now</h2>
+<section class="band-dark why" id="why" aria-labelledby="why-title">
+  <figure class="opener"><img src="images/nt-step2-rebuild-vitoria.webp" alt="" width="1200" height="800" loading="lazy"><figcaption><p class="opener-cap">Rebuild hub, Vitória. A four-year-old body, this year’s brain.</p><h2 id="why-title">Why this company could only start now</h2></figcaption></figure>
+
+  
   <p class="section-lede">Four things had to be true at the same time. The first signs were already visible in 2026.</p>
   <figure class="cross" id="cross">
     <figcaption>
@@ -496,8 +506,10 @@
 </section>
 
 <!-- BUSINESS MODEL -->
-<section class="model" id="model" aria-labelledby="model-title">
-  <h2 id="model-title">Who pays, and for what</h2>
+<section class="band-light model" id="model" aria-labelledby="model-title">
+  <figure class="opener"><img src="images/nt-task-truck-unloading.webp" alt="" width="2000" height="1333" loading="lazy"><figcaption><p class="opener-cap">Loading dock, Campinas. Rented by the hour.</p><h2 id="model-title">Who pays, and for what</h2></figcaption></figure>
+
+  
   <p class="section-lede">We own the robots, the way a car rental company owns its cars, and each robot earns money more than once.</p>
   <div class="table-wrap">
     <table class="pay-table">
@@ -571,8 +583,10 @@
 </section>
 
 <!-- MARKET -->
-<section class="market-sec" id="market" aria-labelledby="market-title">
-  <h2 id="market-title">How big this gets</h2>
+<section class="band-dark market-sec" id="market" aria-labelledby="market-title">
+  <figure class="opener"><img src="images/nt-task-order-picking.webp" alt="" width="2000" height="1333" loading="lazy"><figcaption><p class="opener-cap">Distribution center, São Paulo. Black Friday week.</p><h2 id="market-title">How big this gets</h2></figcaption></figure>
+
+  
   <div class="market">
     <div class="market-text">
       <dl class="market-list">
@@ -601,8 +615,10 @@
 </section>
 
 <!-- SCENARIOS -->
-<section class="numbers" id="scenarios" aria-labelledby="numbers-title">
-  <h2 id="numbers-title">Five worlds, including the bad ones</h2>
+<section class="band-light numbers" id="scenarios" aria-labelledby="numbers-title">
+  <figure class="opener"><img src="images/nt-task-night-inventory.webp" alt="" width="2000" height="1333" loading="lazy"><figcaption><p class="opener-cap">Night shift. Not every year is a good one.</p><h2 id="numbers-title">Five worlds, including the bad ones</h2></figcaption></figure>
+
+  
   <p class="section-lede">Owning robots works only if they are cheap to bring back and stay busy. Here is one robot’s economics under five versions of 2035, built from the same model.</p>
   <div class="scenario-ui">
     <div class="scenario-tabs" role="tablist" aria-label="Scenarios">
@@ -638,8 +654,10 @@
 </section>
 
 <!-- RISKS -->
-<section class="faq" id="risks" aria-labelledby="risks-title">
-  <h2 id="risks-title">What could go wrong</h2>
+<section class="band-dark faq" id="risks" aria-labelledby="risks-title">
+  <figure class="opener"><img src="images/nt-task-silo-leveling.webp" alt="" width="1264" height="843" loading="lazy"><figcaption><p class="opener-cap">Inside a silo, Paraná. Where things can go wrong.</p><h2 id="risks-title">What could go wrong</h2></figcaption></figure>
+
+  
   <details>
     <summary>Why a used humanoid, and not a new one or a machine built for the job?</summary>
     <p>Price and range. Small humanoids were already selling from US$5,900 in 2025, but a full-size one is still projected to average about US$21,000 in 2035. A retired full-size robot costs us about US$5,000, plus US$3,500 to rebuild and bring it in. Machines built for one job exist, like grain-bin robots that level silos, but a cooperative needs silo work in February, sacks in June and almost nothing in October. One general body follows the harvest; a shed of single-task machines sits idle most of the year. If new robots ever cost less than a rebuilt one, we rent new bodies too: our pricing, kit and scheduling don’t care how old the robot is. The “Cheap new robots” scenario above shows that case.</p>
@@ -679,7 +697,7 @@
 </section>
 
 <!-- SOURCES -->
-<section class="sources" aria-labelledby="sources-title">
+<section class="sources band-light" aria-labelledby="sources-title">
   <details open>
     <summary><h2 id="sources-title">2026 facts behind this case</h2></summary>
   <ul>
@@ -723,13 +741,13 @@
     <li><strong>The trigger.</strong> I heard the podcast line that opens the story and checked the exact words against the episode myself.</li>
     <li><strong>The name.</strong> I chose Rerunn over Encore and others, with the extra n for the nth life.</li>
     <li><strong>The worlds.</strong> I asked for an “end of the world” scenario next to the optimistic one, and for the numbers to stay fixed, because this is a study, not a toy.</li>
-    <li><strong>The design.</strong> Two views, customer first; a timeline that moves like Wispr Flow’s; I rejected two versions before it did.</li>
+    <li><strong>The design.</strong> Two views, customer first; a timeline that moves like Wispr Flow’s; I rejected two versions before it did. Then I tested a black-and-white, dot-matrix look inspired by Nothing’s website in a separate version, and made it the main one.</li>
   </ul>
   <h3 class="mk-sub">How I used AI</h3>
   <ol class="mk-steps">
     <li><h3>Research</h3><p>Claude searched for every 2026 fact and kept a source for each. I asked for primary sources: ministries, IBGE, IFR, bank reports.</p></li>
     <li><h3>Numbers</h3><p>The unit economics, the company P&amp;L and the five scenarios were calculated in Python, not estimated. The pessimistic case came out negative, so it stayed.</p></li>
-    <li><h3>Images</h3><p>I generated the 14 photos in Gemini from one fixed description, using the first robot as a reference so it looks the same everywhere. Backgrounds were removed with an AI model (ISNet).</p></li>
+    <li><h3>Images</h3><p>I generated the 17 images in Gemini from one reference robot, attached to every prompt so it looks the same everywhere. Backgrounds were removed with an AI model (ISNet).</p></li>
     <li><h3>Build</h3><p>Claude wrote the code and checked screenshots on desktop and mobile. I reviewed every version and asked for changes.</p></li>
     <li><h3>Independent review</h3><p>I had a second AI agent, with no context, judge the site against the brief alone. It found four wrong facts and several contradictions. All of them are fixed.</p></li>
   </ol>
@@ -742,7 +760,7 @@
   <p class="fine">Tools: Claude, Gemini, ISNet (rembg), Python, Playwright, GitHub Pages.</p>
 </section>
 
-<section class="door-back">
+<section class="door-back band-light">
   <p>See Rerunn the way its customers see it.</p>
   <button class="btn btn-ghost" type="button" data-switch="customer">Switch to the customer view</button>
 </section>
@@ -755,6 +773,6 @@
   <p>Rerunn is a fictional company set in 2035, created by Rafael Klippel for the Norte Compass case in December 2026. Facts dated 2026 are real and sourced in the investor view. Everything after 2026, including customers, fleet numbers and regulation, is a projection.</p>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

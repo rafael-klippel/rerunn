@@ -1,3 +1,5 @@
+const NT_TASK = {"silo": "nt-task-silo-leveling", "sacks": "nt-task-coffee-sacks", "picking": "nt-task-order-picking", "night": "nt-task-night-inventory", "unload": "nt-task-truck-unloading"};
+const NT_AV = {"7741": "nt-avatar-rx7741", "2210": "nt-avatar-rx2210", "0093": "nt-avatar-rx0093", "5518": "nt-avatar-rx5518"};
 (function () {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -90,7 +92,7 @@
     },
   };
   // preload task photos so switching is instant
-  Object.keys(scenes).forEach((k) => { const i = new Image(); i.src = `images/task-${k}.webp`; });
+  Object.keys(scenes).forEach((k) => { const i = new Image(); i.src = (NT_TASK[k] ? `images/${NT_TASK[k]}.webp` : `images/task-${k}.webp`); });
 
   const taskImg = document.getElementById("task-img");
   const taskFig = taskImg.closest("figure");
@@ -102,14 +104,14 @@
     taskImg.classList.add("swap");
     const next = new Image();
     next.onload = next.onerror = () => {
-      taskImg.src = `images/task-${key}.webp`;
+      taskImg.src = (NT_TASK[key] ? `images/${NT_TASK[key]}.webp` : `images/task-${key}.webp`);
       taskImg.alt = s.alt;
       requestAnimationFrame(() => {
         taskImg.classList.remove("swap");
         if (!reduce) { taskImg.classList.remove("kb"); void taskImg.offsetWidth; taskImg.classList.add("kb"); }
       });
     };
-    next.src = `images/task-${key}.webp`;
+    next.src = (NT_TASK[key] ? `images/${NT_TASK[key]}.webp` : `images/task-${key}.webp`);
     document.getElementById("task-name").textContent = s.name;
     document.getElementById("task-desc").textContent = s.desc;
     document.getElementById("task-facts").innerHTML = s.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
@@ -129,8 +131,8 @@
       t.addEventListener("click", () => onSelect(t));
       t.addEventListener("keydown", (e) => {
         let j = null;
-        if (e.key === "ArrowRight") j = (i + 1) % arr.length;
-        if (e.key === "ArrowLeft") j = (i - 1 + arr.length) % arr.length;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % arr.length;
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i - 1 + arr.length) % arr.length;
         if (j !== null) { e.preventDefault(); arr[j].focus(); onSelect(arr[j]); }
       });
     });
@@ -170,17 +172,17 @@
       <rect width="${T}" height="${T}" rx="6"/>
       <text x="${T / 2}" y="${k === "ES" ? 26 : 30}">${k}</text>
       <text class="count" x="${T / 2}" y="46"></text>
-      ${k === "ES" ? `<circle cx="${T - 10}" cy="10" r="5" fill="#B3202A"><title>Rebuild hub, Vitória</title></circle>` : ""}
+      ${k === "ES" ? `<circle cx="${T - 10}" cy="10" r="5" fill="#D71921"><title>Rebuild hub, Vitória</title></circle>` : ""}
     </g>`;
   }
   mapSvg.insertAdjacentHTML("beforeend", tileMarkup);
 
   function shade(n) {
-    if (!n) return ["#F6F7F3", "#9AA39C"];
-    if (n < 250) return ["#EBDDA8", "#1D3127"];
-    if (n < 500) return ["#D9B24E", "#1D3127"];
-    if (n < 800) return ["#5E7F5E", "#EDEFEA"];
-    return ["#1D3127", "#EDEFEA"];
+    if (!n) return ["#FFFFFF", "#A3A3A3"];
+    if (n < 250) return ["#DCDCDC", "#000000"];
+    if (n < 500) return ["#A8A8A8", "#000000"];
+    if (n < 800) return ["#4A4A4A", "#FFFFFF"];
+    return ["#000000", "#FFFFFF"];
   }
   const slider = document.getElementById("month");
   function showMonth(i) {
@@ -287,7 +289,7 @@
   }
 
   /* ---------- Robot profiles ---------- */
-  const avatar = (id) => `<img src="images/avatar-${id.slice(3)}.webp" alt="" width="144" height="144" loading="lazy">`;
+  const avatar = (id) => `<img src="${NT_AV[id.slice(3)] ? `images/${NT_AV[id.slice(3)]}.webp` : `images/avatar-${id.slice(3)}.webp`}" alt="" width="144" height="144" loading="lazy">`;
   const profiles = [
     { id: "RX-7741", head: "Coffee warehouse hand", open: "Open to night shifts", runs: [["Run 1", "2031–2034", "Moved totes in a fulfillment center, Ohio"], ["Run 2", "2035–", "Cooperative warehouse, Venda Nova do Imigrante, ES", true]], skills: ["60 kg sacks", "Night inventory", "Portuguese voice commands"] },
     { id: "RX-2210", head: "Silo operator", open: "Booked through August", runs: [["Run 1", "2030–2033", "Fed parts to a car assembly line, Germany"], ["Run 2", "2034–", "Grain silos, Sorriso, MT, then Paraná and Rio Grande do Sul", true]], skills: ["Warehouse kit certified", "Grain leveling", "Tethered work"] },
