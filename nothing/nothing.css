@@ -1,0 +1,161 @@
+/* Rerunn, design test: a monochrome, dot-matrix take inspired by consumer-electronics sites.
+   Loaded after ../styles.css; it only overrides. */
+
+@font-face { font-family: "Doto"; font-weight: 700; font-display: swap; src: url("fonts/doto-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Doto"; font-weight: 900; font-display: swap; src: url("fonts/doto-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Mono"; font-weight: 400; font-display: swap; src: url("fonts/space-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Mono"; font-weight: 700; font-display: swap; src: url("fonts/space-mono-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-display: swap; src: url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
+
+:root {
+  --paper: #F2F2F2;
+  --paper-2: #E6E6E6;
+  --ink: #000000;
+  --ink-soft: #5C5C5C;
+  --leaf: #000000;
+  --steel: #A3A3A3;
+  --soy: #DADADA;
+  --cherry: #D71921;
+  --cherry-dark: #A8131A;
+  --line: rgba(0, 0, 0, 0.12);
+  --radius: 16px;
+  --mono: "Space Mono", ui-monospace, monospace;
+  --serif: "Instrument Serif", Georgia, serif;
+  --dots: "Doto", "Space Mono", monospace;
+}
+
+/* Page: light grey with a sparse dot grid */
+body {
+  font-size: 17px;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(0,0,0,.2) 1px, transparent 1.3px);
+  background-size: 56px 56px;
+  background-position: 28px 28px;
+}
+
+/* Headlines: light editorial serif. Body stays a plain sans. */
+h1, h2 { font-family: var(--serif); font-weight: 400; font-stretch: 100%; letter-spacing: -0.01em; line-height: 1; }
+h1 { font-size: clamp(52px, 7.2vw, 108px); }
+h2 { font-size: clamp(38px, 4.8vw, 66px); max-width: 20ch; }
+h3 { font-stretch: 100%; font-weight: 600; }
+.voices-sec h2, .vc-title, .tldr h2, .pnl-wrap h3, .ledger-wrap h3, .cross figcaption h3 { font-family: var(--serif); font-weight: 400; font-stretch: 100%; letter-spacing: -0.005em; }
+.voices-sec h2 .thin { font-style: italic; font-weight: 400; font-stretch: 100%; }
+.pnl-wrap h3, .ledger-wrap h3, .cross figcaption h3 { font-size: 32px; }
+.tldr h2 { font-size: 30px; }
+
+/* Small labels: monospace caps */
+.notice, .nav ul, .view-switch button, .menu-btn, .btn, .hs-progress li, .vc-year, .voices-kicker, .outside-tag,
+.inv-metrics dt, .sc-metrics dt, .assume dt, .month-label, .task-tabs [role=tab], .scenario-tabs [role=tab],
+.cross-legend, .tldr dt, .pain-grid h3, .plate-head, .mp-title, .play-btn, .fleet-month, .life-scale,
+.calc-row label, .test-badge, .vc-link, .link-btn, .hero-door, .market-list dt {
+  font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.02em; font-stretch: 100%;
+}
+.notice, .nav ul, .view-switch button, .menu-btn, .hs-progress li, .vc-year, .voices-kicker, .outside-tag,
+.inv-metrics dt, .sc-metrics dt, .assume dt, .month-label, .cross-legend, .tldr dt, .plate-head, .life-scale,
+.calc-row label, .market-list dt { font-size: 12px; font-weight: 400; }
+.signal { font-family: var(--mono); font-size: 13px; letter-spacing: 0; }
+
+/* Numbers in dot matrix */
+.big, .inv-metrics dd, .fact, .pain-num, .sc-metrics dd, .assume dd, .vc-case dt, .vc-metric dt, .fleet-total,
+.market-list dd, .vc-log-head strong, .plate-run, .calc-row output, .life-cap strong {
+  font-family: var(--dots); font-weight: 900; font-stretch: 100%; letter-spacing: 0;
+}
+.safety .pain-num { font-family: var(--dots); font-weight: 900; }
+
+/* Floating nav pill */
+.nav {
+  top: 12px; margin: 12px auto 0; width: min(1120px, calc(100% - 24px));
+  border: 1px solid rgba(0,0,0,.08); border-radius: 14px;
+  background: rgba(255,255,255,.78); padding: 10px 16px; gap: 22px;
+}
+.wordmark { font-family: var(--dots); font-weight: 900; font-stretch: 100%; text-transform: uppercase; letter-spacing: 0.04em; font-size: 22px; }
+.wordmark sup { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--cherry); font-size: .7em; }
+.view-switch { background: #EDEDED; border: 0; }
+.view-switch button { padding: 7px 12px; }
+.view-switch button[aria-pressed="true"] { background: #000; color: #fff; }
+.menu-btn { border-radius: 8px; border-width: 1px; font-size: 12px; }
+
+/* Black notice strip */
+.notice { background: #000; margin-top: -1px; }
+.notice a { color: #fff; }
+
+/* Buttons: small black rectangles with a chevron */
+.btn { border-radius: 8px; font-size: 13px; font-weight: 700; padding: 13px 18px; background: #000; border-color: #000; color: #fff; }
+.btn::after { content: "›"; margin-left: 10px; font-size: 16px; line-height: 0; }
+.btn:hover { background: var(--cherry); border-color: var(--cherry); }
+.btn-ghost { background: #fff; color: #000; border: 1px solid #000; }
+.btn-ghost:hover { background: #000; color: #fff; border-color: #000; }
+.btn-small { padding: 9px 14px; font-size: 12px; }
+.btn-light { background: #fff; color: #000; border-color: #fff; }
+.btn-light:hover { background: var(--cherry); color: #fff; border-color: var(--cherry); }
+.link-btn { color: #000; font-size: 13px; }
+.hero-door { border-radius: 10px; border-width: 1px; background: #fff; font-size: 12px; }
+
+/* Hero: grey product tile instead of the yellow block */
+.hero-panel { background: linear-gradient(160deg, #FAFAFA 0%, #D9D9D9 100%); border-radius: 24px; }
+.hero-panel::after { font-family: var(--serif); font-weight: 400; color: rgba(0,0,0,.06); }
+.lede { font-size: 19px; }
+
+/* Surfaces */
+.photo, .hs-media, .task-scene { border-radius: var(--radius); }
+.compare-col { background: #fff; border: 1px solid rgba(0,0,0,.06); }
+.compare-col.is-robot { background: #000; border-color: #000; }
+.is-robot .bar span { background: var(--cherry); }
+.bar span { background: #000; }
+.plate, .mini-plate { border-radius: 12px; border-color: #000; box-shadow: none; background: #fff; }
+.profile, .scenario-panel, .cross, .task-panel { background: #fff; border: 1px solid rgba(0,0,0,.06); border-radius: var(--radius); }
+.ledger { background: #fff; border: 1px solid rgba(0,0,0,.1); box-shadow: none; border-radius: var(--radius); overflow: hidden; }
+.ledger tr.total td { background: #000; color: #fff; }
+.ledger tr.total td.pos { color: #fff; }
+.ledger .pos { color: #000; }
+.tldr { background: #000; }
+.tldr h2 { color: #fff; }
+.tldr dt { color: #A3A3A3; }
+
+/* Dark bands: true black, red rules */
+.safety { background: #000; }
+.safety-photo figcaption { background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,0)); }
+.voices-sec { background: #000; }
+.voices-kicker { color: var(--cherry); }
+.c-paper { background: #FFFFFF; } .c-soy { background: #EDEDED; } .c-sage { background: #D9D9D9; } .c-steel { background: #C4C4C4; }
+.v-metric, .vc-metric { background: #161616; }
+.vc-av { background: #000; }
+.vc-case figure::after { background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,0)); }
+
+/* Status tags */
+.tag-ok { background: #000; color: #fff; }
+.live-dot { background: var(--cherry); }
+.vc-status, .hs-status { color: #000; }
+.vc-status::before { background: var(--cherry); }
+
+/* Tabs */
+.task-tabs [role=tab], .scenario-tabs [role=tab] { border-radius: 8px; font-size: 12px; }
+.task-tabs [role=tab][aria-selected="true"], .scenario-tabs [role=tab][aria-selected="true"] { background: #000; color: #fff; border-color: #000; }
+
+/* Market squares in greys */
+.mk-tam { fill: #fff; stroke: #000; stroke-width: 1.5; }
+.mk-sam { fill: #D9D9D9; stroke: #000; stroke-width: 1.5; }
+.mk-som { fill: var(--cherry); }
+
+/* Chart */
+#cross-svg .area-save { fill: rgba(0,0,0,.08); }
+.life-fill { background: #000; }
+
+/* Out-of-story block */
+.makingof.outside { background: #fff; border: 1px dashed #A3A3A3; }
+
+/* Test badge */
+.test-badge { position: fixed; left: 12px; bottom: 12px; z-index: 20; padding: 8px 12px; border-radius: 8px; background: var(--cherry); color: #fff; font-size: 11px; text-decoration: none; }
+.test-badge:hover { background: #000; }
+
+/* Keep the lowercase n of the brand */
+.wordmark sup, .plate-head { text-transform: none; }
+.nav { box-sizing: border-box; }
+@media (max-width: 640px) {
+  .nav { gap: 10px; padding: 8px 10px; width: calc(100% - 16px); top: 8px; margin-top: 8px; }
+  .wordmark { font-size: 18px; }
+  .view-switch button { padding: 6px 9px; font-size: 11px; }
+  .menu-btn { padding: 7px 10px; }
+  .test-badge { left: auto; right: 8px; bottom: 8px; font-size: 10px; padding: 6px 9px; }
+}
