@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v=10">
-<link rel="stylesheet" href="theme.css?v=11">
+<link rel="stylesheet" href="theme.css?v=12">
 </head>
 <body data-view="customer">
 
@@ -63,7 +63,7 @@
       <a class="btn" href="#start">Rent a robot</a>
       <a class="btn btn-ghost" href="#start">Retire your fleet with us</a>
     </div>
-    <p class="hero-note">The <em>n</em> in Rerunn is for the nth life. Most of our robots are on their second. A few worn ones are already on their third.</p>
+    <p class="hero-note">The <em>n</em> in Rerunn is for the nth life. Most of our robots are on their second. A few worn ones have already been sold for their third.</p>
     <p class="hero-door">Looking at Rerunn as an investor? <button type="button" class="link-btn" data-switch="investor">Switch to the investor view</button></p>
   </div>
 
@@ -103,12 +103,12 @@
     <article>
       <h3>Heavy</h3>
       <p class="pain-num">60 kg</p>
-      <p>A sack of coffee weighs exactly the most Brazilian law lets one worker lift. Back pain was the top reason for sick leave in 2025.</p>
+      <p>A coffee sack weighs 60 kg, the most Brazilian law allows one worker to lift. Back pain was the top reason for sick leave in 2025.</p>
     </article>
     <article>
       <h3>Deadly</h3>
       <p class="pain-num">394</p>
-      <p>people died in grain storage between 2021 and 2025. In 2025, six in ten died in confined spaces like silos and hoppers.</p>
+      <p>or more people died in grain storage between 2021 and 2025. In 2025, six in ten died in confined spaces like silos and hoppers.</p>
     </article>
     <article>
       <h3>Seasonal</h3>
@@ -118,13 +118,13 @@
     <article>
       <h3>Short-handed</h3>
       <p class="pain-num">23%</p>
-      <p>of Brazil’s farm managers were 65 or older in 2017, up from 17.5% in 2006. Young people keep leaving the interior.</p>
+      <p>of Brazil’s farm managers were 65 or older in 2017, up from 17.5% in 2006. Young people keep leaving the countryside.</p>
     </article>
   </div>
   <ul class="safety-list">
     <li><strong>A kit for every job.</strong> Sealed joints where grain dust can explode, reinforced grips for 60 kg sacks.</li>
     <li><strong>A human supervisor for every 20 robots,</strong> trained by us, often from the customer’s own team.</li>
-    <li><strong>If a robot gets hurt, we lose a machine.</strong> Nobody loses a life.</li>
+    <li><strong>If a robot breaks, we lose a machine.</strong> Nobody loses a life.</li>
   </ul>
 </section>
 
@@ -219,9 +219,9 @@
       <input type="range" id="month" min="0" max="11" step="1" value="0" aria-valuetext="January 2035">
       <div class="month-ticks" aria-hidden="true"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div>
       <p class="fleet-month" id="fleet-month">January 2035</p>
-      <p class="fleet-total"><span id="fleet-working">2,900</span> robots working</p>
+      <p class="fleet-total"><span id="fleet-working">2,300</span> robots working</p>
       <p class="fleet-what" id="fleet-what"></p>
-      <p class="fleet-hub"><span id="fleet-hub">100</span> in the rebuild hub in Vitória</p>
+      <p class="fleet-hub"><span id="fleet-hub">700</span> in rebuild in Vitória or waiting in depots</p>
       <ul class="fleet-list" id="fleet-list"></ul>
       <p class="fine">Fleet of 3,000 robots. Average utilization across 2035: 80%.</p>
     </div>
@@ -246,7 +246,7 @@
       <p class="big">R$ 2,800<span>/month</span></p>
       <div class="bar"><span style="--w:100%"></span></div>
       <p class="bar-caption">16 hours a day, about 1.6 shifts of work</p>
-      <p class="fine">Includes the robot, its brain subscription, maintenance and insurance. Add one supervisor for every 20 robots, usually from your own team: about R$ 175 per robot a month.</p>
+      <p class="fine">Includes the robot, its brain subscription, maintenance and insurance. Add one supervisor for every 20 robots, usually from your own team: two shifts cover a robot’s 16-hour day, about R$ 350 per robot a month.</p>
     </div>
   </div>
   <p class="units-note">All prices in 2026 reais, so you can compare them with today.</p>
@@ -264,7 +264,7 @@
   <h2 id="faq-title">Questions customers ask</h2>
   <details>
     <summary>Is a rebuilt robot safe inside a silo?</summary>
-    <p>Every robot that works in grain gets our warehouse kit: sealed joints and spark-safe tools, because grain dust can explode. It works tethered, and a supervisor watches from outside. Silos are confined spaces under Brazil’s NR-33 rule, so our supervisors are NR-33 trained and never go in.</p>
+    <p>Every robot that works in grain gets our warehouse kit: sealed joints and spark-safe tools, because grain dust can explode. It works tethered, and a supervisor watches from outside. Silos are confined spaces under Brazil’s NR-33 rule, so the supervisor, from your team and NR-33 trained by us, never goes in.</p>
   </details>
   <details>
     <summary>What if a robot breaks in the middle of the harvest?</summary>
@@ -320,7 +320,7 @@
     <div><dt>Fleet in 2035</dt><dd>3,000 robots</dd></div>
     <div><dt>Revenue in 2035, per year</dt><dd>R$ 81 m</dd></div>
     <div><dt>Payback per robot</dt><dd>2.7 years</dd></div>
-    <div><dt>Return per robot, before overhead</dt><dd>24%</dd></div>
+    <div><dt>Return per robot per year, before overhead</dt><dd>24%</dd></div>
   </dl>
   <p class="fine">Base case, in 2026 reais. Facts dated 2026 are real and sourced at the bottom of this view.</p>
   <div class="tldr">
@@ -453,7 +453,7 @@
   <div class="fact-grid">
     <article><p class="fact">131.6 m tonnes</p><p>of grain with no storage space in the 2025/26 season. Every new warehouse needs people to run it.</p></article>
     <article><p class="fact">44.5%</p><p>of farm producers named labor as their main challenge in 2026, ahead of costs, weather and prices (CNA and Cepea/USP).</p></article>
-    <article><p class="fact">2.8×</p><p>the salary on paper is what a formal worker can cost the employer once taxes and benefits are added (FGV and CNI).</p></article>
+    <article><p class="fact">2.8×</p><p>the salary is what a formal worker can cost the employer once taxes and benefits are added (FGV and CNI).</p></article>
     <article><p class="fact">12 years</p><p>is the working life the IFR assumes for an industrial robot. A fleet that upgrades every three or four years retires machines with most of that life left.</p></article>
   </div>
   <p class="section-lede">The customer view shows what the work costs people. For an investor, the point is the mismatch: rich-country fleets retire robots with years of work left, and Brazil is short of hands that cost far more than their salary.</p>
@@ -489,12 +489,12 @@
     </article>
     <article>
       <h3>New robots got cheap, so old ones got replaced</h3>
-      <p>In 2026, Goldman Sachs raised its forecast to about 6.5 million humanoids shipped in 2035 alone, with the average price halving to around US$21 thousand. Cheap new models mean fast upgrade cycles, and a wave of retired robots that still work.</p>
-      <p class="signal">2026 signal: Goldman Sachs had forecast 1.4 million two years earlier. Bank of America put parts cost at US$13–17 thousand.</p>
+      <p>In 2026, Goldman Sachs raised its forecast to about 6.5 million humanoids shipped in 2035 alone, with the average price halving from about US$42 thousand in 2025 to about US$21 thousand. Cheap new models mean fast upgrade cycles, and a wave of retired robots that still work.</p>
+      <p class="signal">2026 signal: Goldman Sachs had forecast 1.4 million two years earlier. In 2025, Bank of America put parts cost at US$13–17 thousand.</p>
     </article>
     <article>
       <h3>Brazil ran out of hands</h3>
-      <p>The interior is aging and young people leave. Farmers named the lack of workers as their main operational problem, while the country kept harvesting far more grain than it could store.</p>
+      <p>The countryside is aging and young people leave. Farmers named the lack of workers as their main operational problem, while the country kept harvesting far more grain than it could store.</p>
       <p class="signal">2026 signal: IBGE projected the population to peak in 2041, with the share of people aged 60 or more already up from 8.7% in 2000 to 15.6% in 2023.</p>
     </article>
     <article>
@@ -516,7 +516,7 @@
       <thead><tr><th scope="col">Who pays</th><th scope="col">For what</th><th scope="col">How much</th></tr></thead>
       <tbody>
         <tr><td>Warehouses, cooperatives, tradings and distribution centers</td><td>Renting robots by the harvest or by the hour</td><td>R$ 2,800 a month per robot</td></tr>
-        <tr><td>Small businesses and households</td><td>Buying a robot for its third run, after about four years with us</td><td>Around R$ 12,000</td></tr>
+        <tr><td>Small businesses and households</td><td>Buying a robot for its third run, after two to four years with us</td><td>Around R$ 12,000</td></tr>
         <tr><td>Recyclers and parts buyers</td><td>Copper, magnets and batteries at the end of a robot’s life</td><td>Small, after reusing parts in our own fleet</td></tr>
         <tr><td>Other robot fleets in Brazil</td><td>Certification, the warehouse kit and field maintenance</td><td>Our plan B if owning robots stops paying off</td></tr>
       </tbody>
@@ -540,7 +540,7 @@
         <tr class="total"><td>1.8× the money back, paid back in 2.7 years</td><td class="pos">24% a year</td></tr>
       </tbody>
     </table>
-    <p class="fine">The 24% is per robot, before company overhead. For the customer, the same robot does about 1.6 shifts of work for half of what those shifts would cost in people.</p>
+    <p class="fine">The 24% is per robot, before company overhead. For the customer, the same robot does about 1.6 shifts of work for a little over half of what those shifts would cost in people, supervisor included.</p>
   </div>
 
   <div class="pnl-wrap">
@@ -561,14 +561,14 @@
         <tr class="total"><td>Net income</td><td class="pos">R$ 1.8 m</td></tr>
       </tbody>
     </table>
-    <p class="fine">Base case. Thin on purpose. While the fleet grows, every rental company looks like this: the cash it generates (EBITDA of R$ 35 m) buys the next robots. The model breaks if fleet debt costs more than about 16% a year.</p>
+    <p class="fine">Base case. Thin on purpose. While the fleet grows, every rental company looks like this: the cash it generates (EBITDA of R$ 35 m) buys the next robots. Net income turns negative if fleet debt costs more than about 16% a year.</p>
   </div>
   </div>
 
   <div class="model-cols">
     <article>
       <h3>How the fleet is financed</h3>
-      <p>The robots are financed with debt backed by the robots themselves, the way rental companies finance cars. Venture money pays for what scales: the software, the rebuild process and the team. About 60% of the fleet’s value is borrowed.</p>
+      <p>The robots are financed with debt backed by the robots themselves, the way rental companies finance cars. Venture money pays for what scales: the software, the rebuild process and the team. About 60% of the fleet’s book value, around R$ 88 m, is borrowed.</p>
     </article>
     <article>
       <h3>What is hard to copy</h3>
@@ -701,7 +701,7 @@
   <details open>
     <summary><h2 id="sources-title">2026 facts behind this case</h2></summary>
   <ul>
-    <li><a href="https://www.outlookbusiness.com/deeptech/humanoid-robots-could-cost-just-13000-by-2035-heres-what-that-means-for-global-ai-race">Bank of America: humanoid parts cost of US$13–17 thousand by 2030–2035</a></li>
+    <li><a href="https://www.outlookbusiness.com/deeptech/humanoid-robots-could-cost-just-13000-by-2035-heres-what-that-means-for-global-ai-race">Bank of America (2025): humanoid parts cost of US$13–17 thousand by 2030–2035</a></li>
     <li><a href="https://www.deeplearning.ai/the-batch/googles-robotics-model-has-legs">Gemini Robotics 2: one model on two robot bodies, three setups</a></li>
     <li><a href="https://www.canalrural.com.br/agricultura/agronegocio/deficit-de-armazenagem-de-graos-supera-130-milhoes-de-toneladas-no-brasil/">Grain storage gap of 131.6 million tonnes (HN Agro, Conab data)</a></li>
     <li><a href="https://www.itatiaia.com.br/economia/negocios/eloos/saiba-mais-sobre-a-capacidade-de-armazenagem-de-graos-no-brasil/">12,116 storage units in Brazil (Conab panel)</a></li>
@@ -719,6 +719,7 @@
     <li><a href="https://www.therobotreport.com/5-million-robots-now-working-factories-worldwide-ifr-reports/">IFR World Robotics 2026: 5 million robots in operation; Brazil installed almost 4,300 in 2025</a></li>
     <li><a href="https://www.economyinsights.com/p/4-66-million-industrial-robots-were-in-operation-worldwide-in-2024">IFR method: operational stock assumes a 12-year service life</a></li>
     <li><a href="https://humanoid.guide/goldman-raises-2035-humanoid-robot-forecast-to-6-5-million/">Goldman Sachs 2026: about 6.5 million humanoids shipped in 2035, US$138 bn market</a></li>
+    <li><a href="https://www.cronista.com/finanzas-mercados/el-negocio-de-us-138000-millones-que-ya-eligio-a-sus-acciones-ganadoras-en-wall-street/">Goldman Sachs 2026: average humanoid price from US$41,788 (2025) to US$21,349 (2035)</a></li>
     <li><a href="https://www.goldmansachs.com/insights/articles/the-global-market-for-robots-could-reach-38-billion-by-2035">Goldman Sachs 2024: earlier forecast of 1.4 million units and US$38 bn</a></li>
     <li><a href="https://www.gov.br/siscomex/pt-br/legislacao/PortariaSecex249de2023TextoConsolidado.pdf">Secex Ordinance 249/2023: licensing rules for used capital goods</a></li>
     <li><a href="https://www.bloomberg.com/news/articles/2025-07-25/china-s-unitree-r1-is-a-humanoid-robot-costing-less-than-6-000">Unitree R1: a small humanoid from US$5,900 (2025)</a></li>
@@ -822,6 +823,6 @@
   <p>Rerunn is a fictional company set in 2035, created by Rafael Klippel for the Norte Compass case in December 2026. Facts dated 2026 are real and sourced in the investor view. Everything after 2026, including customers, fleet numbers and regulation, is a projection.</p>
 </footer>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

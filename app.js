@@ -75,7 +75,7 @@ const NT_AV = {"7741": "nt-avatar-rx7741", "2210": "nt-avatar-rx2210", "0093": "
     picking: {
       name: "Order picking",
       alt: "A robot takes a box from a shelf and places it in a tote in a distribution center",
-      desc: "In distribution centers, robots take items from shelves and fill orders. Humanoids first did paid warehouse work in 2024, and today it fills the months between harvests.",
+      desc: "In distribution centers, robots take items from shelves and fill orders. Humanoids first did paid warehouse work in 2024; today picking keeps our robots busy between harvests.",
       facts: [["Where", "São Paulo, Rio de Janeiro"], ["Season", "All year, peak in Nov and Dec"], ["Customers", "Retail distribution centers"], ["Robot hours", "16 a day"]],
     },
     night: {
@@ -324,12 +324,12 @@ const NT_AV = {"7741": "nt-avatar-rx7741", "2210": "nt-avatar-rx2210", "0093": "
     pessimistic: {
       world: "Retired robots stay expensive, the real weakens to R$ 6 per dollar, and robots stay slower than people for longer.",
       p: { capex: 66000, rent: 2300, util: 65, rph: 1.5, life: 4, resale: 6000, on: 1000, off: 350, fleet: 1200 },
-      take: "No single fix saves this world. Charging R$3,000, keeping robots for six years and keeping them busy 75% of the time, all together, bring the return back to 15% with a 3.9-year payback. We have to be good at all three.",
+      take: "No single fix saves this world. Charging R$ 3,000, keeping robots for six years and keeping them busy 75% of the time, all together, bring the return back to 15% with a 3.9-year payback. We have to be good at all three.",
     },
     cheapnew: {
       world: "New humanoids drop to about US$10,000, so fleets abroad sell retired ones for US$2,000. Customers could rent new robots, so we cut our rent to R$ 2,300.",
       p: { capex: 30250, rent: 2300, util: 80, rph: 1.25, life: 4, resale: 6000, on: 900, off: 300, fleet: 3000 },
-      take: "Cheaper new robots squeeze our rent, but they make retired ones cheaper to buy too. Each robot still pays back in 2.4 years. The real threat is not cheap robots; it is robots we cannot update.",
+      take: "Cheaper new robots squeeze our rent, but they make retired ones even cheaper to buy, so the return goes up, not down. Each robot still pays back in 2.4 years. The real threat is not cheap robots; it is robots we cannot update.",
     },
     doom: {
       world: "Manufacturers lock new brains to new bodies, Brazil blocks used imports, and our robots are stuck with old intelligence. The real falls to R$ 7 per dollar.",
