@@ -459,3 +459,31 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .opener figcaption { margin-top: -24px; }
   .opener figcaption::before { height: 72px; }
 }
+
+/* Silo opener: title back on the photo, bottom left, in black.
+   The photo is mirrored so the robot in the hatch sits on the right, clear of the title. */
+.opener.opener--over { display: block; height: min(92vh, 980px); height: min(92svh, 980px); min-height: 540px; }
+.opener--over img { position: absolute; inset: 0; width: 100%; height: 100%; flex: none; object-fit: cover; object-position: center 62%; transform: scaleX(-1); }
+.opener--light::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(242,242,242,.82) 0%, rgba(242,242,242,.5) 28%, rgba(242,242,242,0) 55%); }
+.opener--over figcaption { position: absolute; z-index: 1; left: var(--side); right: var(--side); bottom: clamp(32px, 5vw, 72px); margin: 0; padding: 0; background: none; }
+.opener--over figcaption::before { content: none; }
+.opener--over h2 { font-size: clamp(44px, 7.4vw, 132px); max-width: 13ch; }
+.opener--light h2, .opener--light .opener-cap { color: #000; text-shadow: none; }
+@media (max-width: 640px) {
+  .opener.opener--over { height: 86vh; height: 86svh; min-height: 520px; }
+  .opener--over img { object-position: 30% 62%; }
+  .opener--over h2 { font-size: clamp(38px, 11vw, 64px); }
+}
+.opener--over h2 { font-size: clamp(40px, 6.2vw, 112px); max-width: 12ch; }
+.opener--light::after { background: linear-gradient(to top, rgba(242,242,242,.88) 0%, rgba(242,242,242,.62) 34%, rgba(242,242,242,0) 70%); }
+@media (max-width: 640px) {
+  .opener--over img { object-position: 92% center; }
+  .opener--over figcaption { top: 96px; bottom: auto; }
+  .opener--light::after { background: linear-gradient(to bottom, rgba(242,242,242,.88) 0%, rgba(242,242,242,.6) 34%, rgba(242,242,242,0) 58%); }
+}
+.opener--light::after { background: linear-gradient(90deg, rgba(242,242,242,.86) 0%, rgba(242,242,242,.66) 32%, rgba(242,242,242,0) 55%); }
+@media (max-width: 640px) {
+  .opener--over img { object-position: 24% center; }
+  .opener--light::after { background: linear-gradient(to bottom, rgba(242,242,242,.88) 0%, rgba(242,242,242,.6) 34%, rgba(242,242,242,0) 52%); }
+}
