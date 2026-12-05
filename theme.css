@@ -215,7 +215,7 @@ section.voices-sec { margin: 0; border-radius: 0 !important; padding-left: 0; pa
 }
 .hero::before { content: ""; position: absolute; left: 58%; top: 14%; width: 52vw; height: 52vw; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.14), rgba(255,255,255,0)); pointer-events: none; }
 .hero-copy { position: relative; z-index: 1; }
-.hero h1 { font-size: clamp(52px, 8.4vw, 150px); max-width: none; line-height: .9; text-transform: uppercase; }
+.hero h1 { font-size: clamp(52px, 8.4vw, 128px); max-width: none; line-height: .9; text-transform: uppercase; }
 .hero h1 span { display: block; }
 .hero h1 span:nth-child(3) { margin-top: .12em; color: #fff; }
 .hero .lede, .hero .hero-note { color: #BDBDBD; max-width: 34ch; position: relative; z-index: 3; }
@@ -542,3 +542,5 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 .plate .plate-unit, .plate .plate-run { white-space: nowrap; font-size: 14px; }
+
+@media (min-width: 1600px) { .hero-bot { right: max(2%, calc(var(--side) - 220px)); } .hero .plate { right: calc(var(--side) + 200px); } }
